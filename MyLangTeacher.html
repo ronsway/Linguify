@@ -871,11 +871,61 @@ html, body {
 .gap-opt.ok  { border-color: var(--green); background: var(--green-l); }
 .gap-opt.bad { border-color: var(--red);   background: var(--red-l); }
 .gap-opt:disabled { cursor: default; }
+.gap-scene {
+  position: relative; width: 220px; height: 112px; margin: 4px auto 12px;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: linear-gradient(#eef6ff 0 86%, #d9ecc8 86%); border-radius: 14px;
+}
+.scene-b { font-size: 60px; line-height: 1; position: relative; z-index: 1; }
+.scene-b-raised { margin-bottom: 38px; }
+.scene-b-left { margin-right: 30px; }
+.scene-b-right { margin-left: 30px; }
+.scene-a { position: absolute; z-index: 2; font-size: 38px; line-height: 1; left: 50%; bottom: 4px; transform: translateX(-50%); }
+.scene-a.scene-al { bottom: 60px; }
+.scene-a.scene-leyad { left: calc(50% + 52px); }
+.scene-a.scene-meachorei { z-index: 0; bottom: 34px; left: calc(50% + 14px); }
 .gap-why {
   display: none; background: rgba(255,255,255,0.12); color: #fff;
   border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; line-height: 1.5;
 }
 .gap-why.show { display: block; }
+
+/* ── SORT INTO BUCKETS ───────────────────────────────────── */
+#sortScreen {
+  background: linear-gradient(160deg, #10302a 0%, #1d4a3c 45%, #1a4a7a 100%);
+  overflow: hidden;
+}
+.sort-word-card { text-align: center; }
+.sort-word-he { font-size: 30px; font-weight: 900; color: var(--text); direction: rtl; }
+.sort-word-tr { font-size: 20px; font-weight: 900; color: var(--text); }
+.sort-buckets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sort-buckets.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.sort-bucket {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-height: 120px; padding: 12px 8px 10px; border-radius: 16px; cursor: pointer;
+  border: 2px dashed rgba(255,255,255,0.45); background: rgba(255,255,255,0.1);
+  font-family: 'Nunito', sans-serif; color: #fff; transition: transform 0.1s, background 0.2s;
+}
+.sort-bucket:active:not(:disabled) { transform: translateY(2px); }
+.sort-bucket:hover:not(:disabled) { background: rgba(255,255,255,0.18); }
+.sort-bucket:disabled { cursor: default; }
+.sort-bucket.ok  { border-style: solid; border-color: var(--green); background: rgba(88,204,2,0.22); }
+.sort-bucket.bad { border-style: solid; border-color: var(--red);   background: rgba(255,75,75,0.25); animation: sortShake 0.3s; }
+@keyframes sortShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.sort-bucket-key { position: absolute; top: 6px; left: 9px; font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.45); }
+.sort-bucket-label { font-size: 15px; font-weight: 900; }
+.sort-bucket-sub { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.6); }
+.sort-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 6px; }
+.sort-chip {
+  background: #fff; color: var(--text); border-radius: 8px; padding: 2px 7px;
+  font-size: 13px; font-weight: 800;
+}
+.sort-chip.bad { background: var(--red-l); color: var(--red); }
+.sort-chip.new { animation: sortPop 0.35s; }
+@keyframes sortPop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.sort-review { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 14px; width: 100%; text-align: left; }
+.sort-review .trans-answer-label { color: rgba(255,255,255,0.55); }
+.sort-review-line { color: #fff; font-size: 14px; font-weight: 800; line-height: 1.6; }
 
 /* ── TRANSLATE GAME SCREEN ───────────────────────────────── */
 #translateScreen {
@@ -1559,6 +1609,7 @@ html, body {
     <button class="vocab-action-btn" onclick="openConjugation()">📝 Conjugation</button>
     <button class="vocab-action-btn" onclick="startTranslate()">🌐 Translate</button>
     <button class="vocab-action-btn" id="btnGapVocab" onclick="startGap()">🧩 Fill the gap</button>
+    <button class="vocab-action-btn" id="btnSortVocab" onclick="startSort()">🗂️ Sort it</button>
   </div>
   <div class="flash-progress-bar-wrap"><div class="flash-progress-bar-fill" id="vocabProgressBar" style="width:0%"></div></div>
   <div class="vocab-content" id="vocabContent"></div>
@@ -1614,6 +1665,17 @@ html, body {
   </div>
   <div class="flash-progress-bar-wrap"><div class="flash-progress-bar-fill" id="gapProgressFill" style="width:0%"></div></div>
   <div class="flash-card-area" id="gapCardArea"></div>
+</div>
+
+<!-- ── SORT INTO BUCKETS SCREEN ──────────────────────────── -->
+<div id="sortScreen" class="screen">
+  <div class="flash-topbar">
+    <button class="btn-close" onclick="exitSort()">✕</button>
+    <div class="flash-title">🗂️ Sort it</div>
+    <div class="flash-progress-text" id="sortProgressText"></div>
+  </div>
+  <div class="flash-progress-bar-wrap"><div class="flash-progress-bar-fill" id="sortProgressFill" style="width:0%"></div></div>
+  <div class="flash-card-area" id="sortCardArea" style="justify-content:flex-start"></div>
 </div>
 
 <!-- Streak modal -->
@@ -2216,7 +2278,7 @@ function renderFlashcardHomeSection(container) {
       <button class="lesson-btn active" onclick="openVocabAndPlay()" title="Flashcards">🃏</button>
       <button class="lesson-btn" style="background:var(--blue);box-shadow:var(--shadow) var(--blue-d)" onclick="openConjugation()" title="Verb Conjugation">📝</button>
       <button class="lesson-btn" style="background:var(--orange);box-shadow:var(--shadow) #c06000" onclick="startTranslate()" title="Translate">🌐</button>
-      ${state.currentLang === 'he' ? '<button class="lesson-btn" style="background:var(--purple);box-shadow:var(--shadow) var(--purple-d)" onclick="startGap()" title="Fill the gap">🧩</button>' : ''}
+      ${state.currentLang === 'he' ? '<button class="lesson-btn" style="background:var(--purple);box-shadow:var(--shadow) var(--purple-d)" onclick="startGap()" title="Fill the gap">🧩</button><button class="lesson-btn" style="background:var(--green);box-shadow:var(--shadow) var(--green-d)" onclick="startSort()" title="Sort it">🗂️</button>' : ''}
     </div>
   `;
   container.appendChild(section);
@@ -3119,6 +3181,7 @@ function openVocab() {
   const langLabel = state.currentLang === 'pt' ? 'Portuguese' : 'Hebrew';
   document.getElementById('vocabScreenTitle').textContent = `📚 ${langLabel} Vocabulary`;
   document.getElementById('btnGapVocab').style.display = state.currentLang === 'he' ? '' : 'none';
+  document.getElementById('btnSortVocab').style.display = state.currentLang === 'he' ? '' : 'none';
   renderVocab();
   const requestedLanguage = state.currentLang;
   loadRemoteSuggestions(requestedLanguage).then(() => {
@@ -3885,12 +3948,51 @@ const HE_GRID_TENSES = [
   { id: 'past',    label: '⏮ Past' },
   { id: 'present', label: '▶ Present' },
   { id: 'future',  label: '⏭ Future' },
+  { id: 'endings', label: '👉 Prep. endings' },
 ];
 const HE_GRID_PRONOUNS = {
   past:    [['ani','אני'],['ata','אתה'],['at','את'],['hu','הוא'],['hi','היא'],['anachnu','אנחנו'],['atem','אתם'],['aten','אתן'],['hem / hen','הם / הן']],
   future:  [['ani','אני'],['ata','אתה'],['at','את'],['hu','הוא'],['hi','היא'],['anachnu','אנחנו'],['atem','אתם'],['aten','אתן'],['hem / hen','הם / הן']],
   present: [['ani / ata / hu','m. sg'],['ani / at / hi','f. sg'],['anachnu / atem / hem','m. pl'],['anachnu / aten / hen','f. pl']],
+  endings: [['ani','אני'],['ata','אתה'],['at','את'],['hu','הוא'],['hi','היא'],['anachnu','אנחנו'],['atem','אתם'],['aten','אתן'],['hem','הם'],['hen','הן']],
 };
+
+// Prepositions with personal endings (ani … hen), for the grid's "Prep. endings" tab.
+// Kept apart from HE_GRID_VERBS so the verb exercises never pick them.
+const HE_GRID_PREPS = [
+  { b:'prep', tr:'le', he:'ל־', en:'to / for',
+    endings:'li lecha lach lo la lanu lachem lachen lahem lahen' },
+  { b:'prep', tr:'et', he:'את', en:'(direct object)',
+    endings:'oti otcha otach oto ota otanu etchem|otchem etchen|otchen otam otan' },
+  { b:'prep', tr:'be', he:'ב־', en:'in / at',
+    endings:'bi becha bach bo ba banu bachem bachen bahem|bam bahen|ban' },
+  { b:'prep', tr:'shel', he:'של', en:'of / belonging to',
+    endings:'sheli shelcha shelach shelo shela shelanu shelachem shelachen shelahem shelahen' },
+  { b:'prep', tr:'im', he:'עם', en:'with',
+    endings:'iti itcha itach ito ita itanu itchem itchen itam itan' },
+  { b:'prep', tr:'etsel', he:'אצל', en:"at someone's place",
+    endings:'etsli etslecha etslech etslo etsla etslenu etslechem etslechen etslam|etslehem etslan|etslehen' },
+  { b:'prep', tr:'al', he:'על', en:'on / about',
+    endings:'alai alecha alayich|alaich alav aleha alenu alechem alechen alehem alehen' },
+  { b:'prep', tr:'el', he:'אל', en:'to (towards)',
+    endings:'elai elecha elayich|elaich elav eleha elenu elechem elechen elehem elehen' },
+  { b:'prep', tr:'me / min', he:'מ־ / מן', en:'from',
+    endings:'mimeni mimcha|mimecha mimech mimenu mimena mimenu|me-itanu mikem|mekem miken|meken mehem mehen' },
+  { b:'prep', tr:'bli', he:'בלי', en:'without',
+    endings:"bil-adai bil-adecha bil-adayich|bil-adaich bil-adav bil-adeha bil-adenu bil-adechem bil-adechen bil-adehem bil-adehen" },
+  { b:'prep', tr:'bishvil', he:'בשביל', en:'for (the sake of)',
+    endings:'bishvili bishvilcha bishvilech bishvilo bishvila bishvilenu bishvilchem bishvilchen bishvilam bishvilan' },
+  { b:'prep', tr:'leyad', he:'ליד', en:'next to',
+    endings:'leyadi leyadcha leyadech leyado leyada leyadenu leyadchem leyadchen leyadam leyadan' },
+  { b:'prep', tr:'mul', he:'מול', en:'opposite / facing',
+    endings:'muli mulcha mulech mulo mula mulenu mulchem mulchen mulam mulan' },
+  { b:'prep', tr:'lifnei', he:'לפני', en:'before / in front of',
+    endings:'lefanai lefanecha lefanayich|lefanaich lefanav lefaneha lefanenu lifnechem lifnechen lifnehem lifnehen' },
+  { b:'prep', tr:'acharei', he:'אחרי', en:'after / behind',
+    endings:'acharai acharecha acharayich|acharaich acharav achareha acharenu acharechem acharechen acharehem acharehen' },
+  { b:'prep', tr:'kmo', he:'כמו', en:'like',
+    endings:'kamoni kamocha kamoch kamohu kamoha kamonu kmochem|kamochem kmochen|kamochen kmohem|kamohem kmohen|kamohen' },
+];
 
 const HE_GRID_VERBS = [
   // ── Pa'al ──
@@ -4836,16 +4938,19 @@ function saveConjGridBest(verb, tense, pct) {
   }
 }
 
-function binyanLabel(id) { return (HE_BINYANIM.find(b => b.id === id) || {}).label || id; }
+function binyanLabel(id) { return id === 'prep' ? 'Preposition' : (HE_BINYANIM.find(b => b.id === id) || {}).label || id; }
+function conjGridSource() { return conjGrid.tense === 'endings' ? HE_GRID_PREPS : HE_GRID_VERBS; }
+function conjGridNoun(n) { return (conjGrid.tense === 'endings' ? 'preposition' : 'verb') + (n === 1 ? '' : 's'); }
 function gridTenseLabel(id) { return (HE_GRID_TENSES.find(t => t.id === id) || {}).label || id; }
 
 function conjGridFilteredVerbs() {
   const raw = conjGrid.filter.trim();
   const fTr = normTranslit(raw), fEn = raw.toLowerCase(), fHe = stripNiqqud(raw);
-  return HE_GRID_VERBS
+  const preps = conjGrid.tense === 'endings';
+  return conjGridSource()
     .map((v, idx) => ({ v, idx }))
     .filter(({ v }) => v[conjGrid.tense])
-    .filter(({ v }) => conjGrid.binyan === 'all' || v.b === conjGrid.binyan)
+    .filter(({ v }) => preps || conjGrid.binyan === 'all' || v.b === conjGrid.binyan)
     .filter(({ v }) => !raw
       || (fTr && normTranslit(v.tr).includes(fTr))
       || v.en.toLowerCase().includes(fEn)
@@ -4869,8 +4974,9 @@ function renderConjGridSetup() {
   const chip = (key, value, label) =>
     `<button class="conj-tab${conjGrid[key] === value ? ' active' : ''}" onclick="setConjGridOption('${key}', ${JSON.stringify(value).replace(/"/g, '&quot;')})">${escH(label)}</button>`;
 
+  document.getElementById('conjVerbInput').placeholder = `Type a ${conjGridNoun(1)}…`;
   const status = document.getElementById('conjSearchStatus');
-  status.textContent = conjGrid.filter.trim() ? `${verbs.length} verb${verbs.length === 1 ? '' : 's'} found` : '';
+  status.textContent = conjGrid.filter.trim() ? `${verbs.length} ${conjGridNoun(verbs.length)} found` : '';
 
   const verbButtons = verbs.map(({ v, idx }) => {
     const score = best[`${v.tr}_${conjGrid.tense}`];
@@ -4885,19 +4991,21 @@ function renderConjGridSetup() {
     <div class="cg-wrap">
       <div class="cg-section-label">Tense</div>
       <div class="cg-chip-row">${HE_GRID_TENSES.map(t => chip('tense', t.id, t.label)).join('')}</div>
-      <div class="cg-section-label">Binyan</div>
-      <div class="cg-chip-row">${chip('binyan', 'all', 'All')}${HE_BINYANIM.map(b => chip('binyan', b.id, b.label)).join('')}</div>
+      ${conjGrid.tense === 'endings'
+        ? `<div class="trans-setup-sub">Add the personal endings: le → li, lecha, lach… Same table as a verb, one row per pronoun.</div>`
+        : `<div class="cg-section-label">Binyan</div>
+      <div class="cg-chip-row">${chip('binyan', 'all', 'All')}${HE_BINYANIM.map(b => chip('binyan', b.id, b.label)).join('')}</div>`}
       <div class="cg-section-label">Mode</div>
       <div class="cg-chip-row">${chip('hints', false, '✍️ Fill everything')}${chip('hints', true, '💡 Some forms given')}</div>
       <button class="trans-topic-btn all" onclick="startConjGridRandom()" ${verbs.length ? '' : 'disabled'}>
-        <span>🎲 Random verb</span><span class="trans-topic-count">${verbs.length} verbs</span>
+        <span>🎲 Random ${conjGridNoun(1)}</span><span class="trans-topic-count">${verbs.length} ${conjGridNoun(verbs.length)}</span>
       </button>
-      <div class="cg-verb-list">${verbButtons || '<div class="cg-empty">No verbs match. Try another binyan or search.</div>'}</div>
+      <div class="cg-verb-list">${verbButtons || `<div class="cg-empty">No ${conjGridNoun(2)} match. Try another ${conjGrid.tense === 'endings' ? 'search' : 'binyan or search'}.</div>`}</div>
     </div>`;
 }
 
 function startConjGrid(idx) {
-  const verb = HE_GRID_VERBS[idx];
+  const verb = conjGridSource()[idx];
   const count = verb[conjGrid.tense].split(' ').length;
   const given = new Set();
   if (conjGrid.hints) {
@@ -4978,7 +5086,7 @@ function conjGridShowFix(i, alts) {
 function conjGridFinishButtons(hasWrong) {
   document.getElementById('cgBtnRow').innerHTML = `
     ${hasWrong ? '<button class="flash-btn flash-btn-pass" onclick="conjGridRetry()">↺ Retry mistakes</button>' : ''}
-    <button class="flash-btn flash-btn-next" id="cgNextBtn" onclick="startConjGridRandom()">Next verb →</button>`;
+    <button class="flash-btn flash-btn-next" id="cgNextBtn" onclick="startConjGridRandom()">Next ${conjGridNoun(1)} →</button>`;
   document.getElementById('cgNextBtn').focus();
 }
 
@@ -5041,11 +5149,14 @@ function conjGridRetry() {
 const GAP_TOPIC_GROUPS = ['Little words', 'Agreement & endings', 'Verbs', 'Vocabulary & reading'];
 const GAP_TOPICS = [
   { id: 'prep',    g: 0, label: '📍 Prepositions' },
+  { id: 'scene',   g: 0, label: '🖼️ Where is it? (picture prepositions)' },
   { id: 'suffix',  g: 0, label: '👉 Prepositions with endings (li, oti, iti…)' },
+  { id: 'contr',   g: 0, label: '🤝 be + ha = ba (short words merging)' },
   { id: 'adv',     g: 0, label: '🏃 Adverbs (how, how much)' },
   { id: 'conn',    g: 0, label: '🔗 Linking words' },
   { id: 'q',       g: 0, label: '❓ Question words' },
   { id: 'num',     g: 1, label: '🔢 Numbers: masculine / feminine' },
+  { id: 'dual',    g: 1, label: '✌️ Pair forms (yomayim, shnatayim)' },
   { id: 'adj',     g: 1, label: '🎨 Adjective agreement' },
   { id: 'poss',    g: 1, label: '🏷️ Possessive endings (kalbi, sifro…)' },
   { id: 'smichut', g: 1, label: '🧷 Noun pairs (smichut)' },
@@ -5816,10 +5927,114 @@ function makeSpellItem() {
   return null;
 }
 
+// Contractions: be / le / ke + ha- merge (ba-bait), mi + ha- doesn't (me-ha-bait).
+const CONTRACT_NOUNS = [
+  ['bait','בית','house'], ['kita','כיתה','class'], ['ir','עיר','city'], ['yam','ים','sea'], ['shuk','שוק','market'],
+  ['gan','גן','park'], ['mita','מיטה','bed'], ['nahar','נהר','river'], ['kfar','כפר','village'], ['mitbach','מטבח','kitchen'],
+  ['avoda','עבודה','work'], ['sifriya','ספרייה','library'], ['misrad','משרד','office'], ['rechov','רחוב','street'], ['chanut','חנות','shop'],
+];
+const CONTRACT_PREPS = [
+  { p:'be', h:'ב', en:'in the', merged:'ba' },
+  { p:'le', h:'ל', en:'to the', merged:'la' },
+  { p:'ke', h:'כ', en:'like the', merged:'ka' },
+  { p:'mi', h:'מ', en:'from the', merged:null },
+];
+function contractForm(prep, [tr, he]) {
+  return prep.merged ? [`${prep.merged}-${tr}`, prep.h + he] : [`me-ha-${tr}`, `${prep.h}ה${he}`];
+}
+function makeContractionItem() {
+  const noun = pickRandom(CONTRACT_NOUNS);
+  const prep = pickRandom(CONTRACT_PREPS);
+  const [ansTr, ansHe] = contractForm(prep, noun);
+  const others = CONTRACT_PREPS.filter(q => q !== prep).map(q => contractForm(q, noun));
+  // For the merging ones, the unmerged form (be-ha-bait) is the classic mistake.
+  const trap = prep.merged ? [[`${prep.p}-ha-${noun[0]}`, `${prep.h}ה${noun[1]}`]] : [];
+  const distractors = [...trap, ...others.sort(() => Math.random() - 0.5)].slice(0, 3);
+  return {
+    t: 'contr', gen: true,
+    tr: `${prep.p} + ha-${noun[0]} → ___`, he: `${prep.h} + ה${noun[1]} → ___`, en: `${prep.en} ${noun[2]}`,
+    o: [[ansTr, ansHe], ...distractors].map(([t, h]) => `${t}:${h}`),
+    why: prep.merged
+      ? `${prep.p} + ha- merge: the h drops and its a stays, ${prep.merged}-${noun[0]} (${prep.h}${noun[1]}).`
+      : `mi + ha- don't merge: me-ha-${noun[0]} (מה${noun[1]}).`,
+  };
+}
+
+// Pair (dual) forms: two days = yomayim, not "shnei yamim".
+const GAP_DUALS = [
+  { sg:'yom',     pl:['yamim','ימים'],      d:['yomayim','יומיים'],       en:'two days',      k:'time' },
+  { sg:'shavua',  pl:['shavuot','שבועות'],  d:['shvu-ayim|shvuayim','שבועיים'], en:'two weeks', k:'time' },
+  { sg:'chodesh', pl:['chodashim','חודשים'], d:['chodshayim','חודשיים'],  en:'two months',    k:'time' },
+  { sg:'shana',   pl:['shanim','שנים'],     d:['shnatayim','שנתיים'],     en:'two years',     k:'time' },
+  { sg:'sha-a',   pl:['sha-ot','שעות'],     d:['sha-atayim|shaatayim','שעתיים'], en:'two hours', k:'time' },
+  { sg:'pa-am',   pl:['pe-amim','פעמים'],   d:['pa-amayim|paamayim','פעמיים'], en:'twice',     k:'times' },
+  { sg:'me-a',    pl:['me-ot','מאות'],      d:['matayim','מאתיים'],       en:'two hundred',   k:'money' },
+  { sg:'elef',    pl:['alafim','אלפים'],    d:['alpayim','אלפיים'],       en:'two thousand',  k:'money' },
+];
+const DUAL_TEMPLATES = {
+  time:  [['lifnei ___ hayiti ba-yam.', 'לפני ___ הייתי בים.', '{en} ago I was at the sea.'],
+          ['chikiti ___.', 'חיכיתי ___.', 'I waited {en}.'],
+          ['ani lomed ivrit kvar ___.', 'אני לומד עברית כבר ___.', "I've been learning Hebrew for {en}."]],
+  times: [['hayiti be-yerushalayim ___.', 'הייתי בירושלים ___.', 'I was in Jerusalem {en}.'],
+          ['ani mitkasher le-ima ___ be-shavua.', 'אני מתקשר לאמא ___ בשבוע.', 'I call mom {en} a week.']],
+  money: [['ha-ofanayim olim ___ shekel.', 'האופניים עולים ___ שקל.', 'The bicycle costs {en} shekels.']],
+};
+function makeDualItem() {
+  const d = pickRandom(GAP_DUALS);
+  const [tr, he, en] = pickRandom(DUAL_TEMPLATES[d.k]);
+  const others = GAP_DUALS.filter(x => x !== d).sort(() => Math.random() - 0.5).slice(0, 2).map(x => x.d);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  return {
+    t: 'dual', gen: true, tr, he, key: `${tr}|${d.sg}`,
+    en: en.startsWith('{en}') ? cap(en.replace('{en}', d.en)) : en.replace('{en}', d.en),
+    o: [d.d, d.pl, ...others].map(([t, h]) => `${t}:${h}`),
+    why: `"${d.en}" is one word, the pair form of ${d.sg}: ${d.d[0].split('|')[0]} (${d.d[1]}). Not shnei / shtei ${d.pl[0]}.`,
+  };
+}
+
+// Picture scenes: where is the cat? Positions drawn with emoji.
+const SCENE_SUBJECTS = [['chatul','חתול','🐈','cat'], ['kelev','כלב','🐕','dog'], ['kadur','כדור','⚽','ball'], ['arnav','ארנב','🐇','rabbit']];
+const SCENE_GROUNDS = [
+  { tr:'kise', he:'כיסא', pl:['kis-ot','כיסאות'], e:'🪑', en:'chair', rel:['al','mitachat','leyad','meachorei','ben'] },
+  { tr:'kufsa', he:'קופסה', pl:['kufsa-ot','קופסאות'], e:'📦', en:'box', rel:['al','leyad','meachorei','ben'] },
+  { tr:'mechonit', he:'מכונית', pl:['mechoniyot','מכוניות'], e:'🚗', en:'car', rel:['al','mitachat','leyad','meachorei','ben'] },
+  { tr:'ets', he:'עץ', pl:['etsim','עצים'], e:'🌳', en:'tree', rel:['leyad','meachorei','ben'] },
+  { tr:'bait', he:'בית', pl:['batim','בתים'], e:'🏠', en:'house', rel:['al','leyad','meachorei','ben'] },
+];
+const SCENE_RELS = {
+  al:        { o: g => [`al ha-${g.tr}`, `על ה${g.he}`],                          en: 'on' },
+  mitachat:  { o: g => [`mitachat la-${g.tr}|mitachat le-ha-${g.tr}`, `מתחת ל${g.he}`], en: 'under (mitachat le-, and le + ha = la)' },
+  leyad:     { o: g => [`leyad ha-${g.tr}`, `ליד ה${g.he}`],                       en: 'next to' },
+  meachorei: { o: g => [`meachorei ha-${g.tr}`, `מאחורי ה${g.he}`],                en: 'behind' },
+  ben:       { o: g => [`ben ha-${g.pl[0]}`, `בין ה${g.pl[1]}`],                   en: 'between' },
+};
+function sceneHtml(rel, subj, g) {
+  const A = `<span class="scene-a scene-${rel}">${subj[2]}</span>`;
+  const B = (cls = '') => `<span class="scene-b ${cls}">${g.e}</span>`;
+  const inner = rel === 'ben' ? B('scene-b-left') + A + B('scene-b-right')
+    : rel === 'mitachat' ? B('scene-b-raised') + A
+    : B() + A;
+  return `<div class="gap-scene" aria-label="${subj[3]} and ${g.en}">${inner}</div>`;
+}
+function makeSceneItem() {
+  const subj = pickRandom(SCENE_SUBJECTS), g = pickRandom(SCENE_GROUNDS);
+  const rel = pickRandom(g.rel);
+  const others = g.rel.filter(r => r !== rel).sort(() => Math.random() - 0.5).slice(0, 3);
+  const opts = [rel, ...others];
+  if (opts.length < 4) opts.push(...Object.keys(SCENE_RELS).filter(r => !opts.includes(r)).slice(0, 4 - opts.length));
+  return {
+    t: 'scene', gen: true, scene: sceneHtml(rel, subj, g), key: `${subj[0]}|${rel}|${g.tr}`,
+    tr: `ha-${subj[0]} ___.`, he: `ה${subj[1]} ___.`, en: `Where is the ${subj[3]}?`,
+    o: opts.map(r => SCENE_RELS[r].o(g).join(':')),
+    why: `${SCENE_RELS[rel].o(g)[0].split('|')[0]} = ${SCENE_RELS[rel].en} the ${rel === 'ben' ? g.en + 's' : g.en}.`,
+  };
+}
+
 const GAP_GENERATORS = {
   num: makeNumberGapItem, adj: makeAdjectiveGapItem, poss: makePossessiveGapItem,
   vtense: makeTenseChangeItem, vwho: makeWhoItem, vbinyan: makeBinyanItem,
   opp: makeOppositeItem, order: makeOrderItem, read: makeReadItem, spell: makeSpellItem,
+  contr: makeContractionItem, dual: makeDualItem, scene: makeSceneItem,
 };
 
 // Generates `count` items, avoiding repeated sentences where possible.
@@ -5827,8 +6042,10 @@ function generateGapItems(topic, count) {
   const items = [], seen = new Set();
   for (let tries = 0; items.length < count && tries < count * 20; tries++) {
     const it = GAP_GENERATORS[topic]();
-    if (!it || seen.has(it.tr)) continue;
-    seen.add(it.tr);
+    if (!it) continue;
+    const key = it.key || it.tr;          // key: when the same sentence frame is reused (scenes, pair forms)
+    if (seen.has(key)) continue;
+    seen.add(key);
     items.push(it);
   }
   return items;
@@ -5927,6 +6144,7 @@ function renderGapCard() {
     <div style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:16px">
       <div class="trans-sentence-card">
         <div class="trans-sentence-label">Fill the gap</div>
+        ${item.scene || ''}
         <div class="gap-tr">${gapSentenceHtml(item.tr, 'gapSlotTr')}</div>
         ${item.he ? `<div class="gap-he">${gapSentenceHtml(item.he, 'gapSlotHe')}</div>` : ''}
         <div class="gap-en">${escH(item.en)}</div>
@@ -6377,6 +6595,268 @@ function levenshteinClose(a, b, maxDist) {
   }
   return dp[a.length][b.length] <= maxDist;
 }
+
+// ═══════════════════════════════════════════════════════════════
+// SORT INTO BUCKETS (Hebrew: gender, tense, binyan, kinds of adverbs and little words)
+// ═══════════════════════════════════════════════════════════════
+// One word at a time: tap the column (bucket) it belongs to. Words pile up in their buckets.
+// Each round: { buckets: [{id, label, sub}], words: [{tr, he?, en, b: bucket id, note?}] }
+const SORT_SESSION_SIZE = 12;
+
+const SORT_ADVERBS = {
+  buckets: [
+    { id: 'time', label: '⏰ When',        sub: 'time' },
+    { id: 'freq', label: '🔁 How often',   sub: 'frequency' },
+    { id: 'how',  label: '🏃 How',         sub: 'manner' },
+    { id: 'much', label: '📏 How much',    sub: 'amount' },
+  ],
+  words: [
+    ['achshav','עכשיו','now','time'], ['etmol','אתמול','yesterday','time'], ['machar','מחר','tomorrow','time'],
+    ['hayom','היום','today','time'], ['bekarov','בקרוב','soon','time'], ['mukdam','מוקדם','early','time'],
+    ['meuchar','מאוחר','late','time'], ['kvar','כבר','already','time'], ['od lo','עוד לא','not yet','time'],
+    ['tamid','תמיד','always','freq'], ['bederech klal','בדרך כלל','usually','freq'], ['lifamim','לפעמים','sometimes','freq'],
+    ['af pa-am','אף פעם','never','freq'], ['kol yom','כל יום','every day','freq'], ['le-itim krovot','לעיתים קרובות','often','freq'],
+    ['pa-am be-shavua','פעם בשבוע','once a week','freq'],
+    ['maher','מהר','quickly','how'], ['le-at','לאט','slowly','how'], ['beyachad','ביחד','together','how'],
+    ['levad','לבד','alone','how'], ['heitev','היטב','well','how'], ['be-sheket','בשקט','quietly','how'], ['be-kol ram','בקול רם','out loud','how'],
+    ['meod','מאוד','very','much'], ['harbe','הרבה','a lot','much'], ['ktsat','קצת','a little','much'],
+    ['yoter miday','יותר מדי','too much','much'], ['kol kach','כל כך','so (much)','much'], ['legamrei','לגמרי','completely','much'],
+  ].map(([tr, he, en, b]) => ({ tr, he, en, b })),
+};
+
+const SORT_LITTLE_WORDS = {
+  buckets: [
+    { id: 'prep', label: '📍 Preposition',  sub: 'on, with, next to…' },
+    { id: 'conn', label: '🔗 Linking word', sub: 'but, because, so…' },
+    { id: 'q',    label: '❓ Question word', sub: 'what, why, where…' },
+  ],
+  words: [
+    ['al','על','on','prep'], ['leyad','ליד','next to','prep'], ['meachorei','מאחורי','behind','prep'], ['im','עם','with','prep'],
+    ['bli','בלי','without','prep'], ['etsel','אצל',"at someone's place",'prep'], ['mul','מול','opposite','prep'],
+    ['bishvil','בשביל','for','prep'], ['ben','בין','between','prep'], ['mitachat le-','מתחת ל','under','prep'], ['el','אל','to (towards)','prep'],
+    ['aval','אבל','but','conn'], ['ki','כי','because','conn'], ['biglal she-','בגלל ש','because','conn'], ['az','אז','so / then','conn'],
+    ['kshe-','כש','when (not a question)','conn'], ['o','או','or','conn'], ['lamrot she-','למרות ש','although','conn'],
+    ['lachen','לכן','therefore','conn'], ['ve-','ו','and','conn'],
+    ['ma','מה','what','q'], ['mi','מי','who','q'], ['eich','איך','how','q'], ['matai','מתי','when?','q'], ['lama','למה','why','q'],
+    ['kama','כמה','how many','q'], ['eifo','איפה','where','q'], ['le-an','לאן','where to','q'], ['me-eifo','מאיפה','where from','q'],
+    ['eize / eizo','איזה / איזו','which','q'],
+  ].map(([tr, he, en, b]) => ({ tr, he, en, b })),
+  why: {
+    prep: 'A preposition goes before a noun: al ha-shulchan, im chaver.',
+    conn: 'A linking word joins two sentences: ani ayef, aval ani ba.',
+    q: 'A question word starts a question: lama ata kan?',
+  },
+};
+
+function sortGenderRound() {
+  const seen = new Set(), words = [];
+  for (const n of [...GAP_COUNT_NOUNS, ...GAP_ADJ_NOUNS]) {
+    const forms = n.note ? [n.sg, n.pl] : [n.sg];      // tricky plurals are sorted too
+    for (const [tr, he, en] of forms) {
+      if (seen.has(he)) continue;
+      seen.add(he);
+      words.push({ tr, he, en, b: n.g, note: n.note, tip: n.note });   // tricky ones: explain even when right
+    }
+  }
+  return {
+    buckets: [{ id: 'm', label: '👨 Masculine', sub: 'zachar' }, { id: 'f', label: '👩 Feminine', sub: 'nekeva' }],
+    words: sortPick(words, SORT_SESSION_SIZE),
+  };
+}
+
+// A verb form, sorted by tense. Skip forms that look the same in two tenses (nichnas: past and present).
+function sortTenseRound() {
+  const tenses = ['past', 'present', 'future'];
+  const verbs = HE_GRID_VERBS.filter(v => tenses.every(t => v[t]));
+  const words = [], seen = new Set();
+  for (let tries = 0; words.length < SORT_SESSION_SIZE && tries < 500; tries++) {
+    const v = pickRandom(verbs);
+    const t = tenses[words.length % 3];
+    const forms = v[t].split(' ');
+    const k = Math.floor(Math.random() * forms.length);
+    const form = forms[k].split('|')[0];
+    const inOther = tenses.some(o => o !== t && v[o].split(/[ |]/).some(f => normTranslit(f) === normTranslit(form)));
+    if (inOther || seen.has(form)) continue;
+    seen.add(form);
+    const who = HE_GRID_PRONOUNS[t][k][0];
+    words.push({ tr: form, en: `${v.tr} — ${v.en}`, b: t, note: `${form} is the ${t} of ${v.tr} (${who}).` });
+  }
+  return {
+    buckets: [{ id: 'past', label: '⏮ Past', sub: 'avar' }, { id: 'present', label: '▶ Present', sub: 'hove' }, { id: 'future', label: '⏭ Future', sub: 'atid' }],
+    words: sortPick(words, words.length),
+  };
+}
+
+// Infinitives sorted by binyan (Pu'al has no infinitive, so it's left out).
+function sortBinyanRound() {
+  const ids = ['paal', 'piel', 'hifil', 'nifal', 'hitpael'].sort(() => Math.random() - 0.5).slice(0, 4);
+  const per = ids.map(b => sortPick(HE_GRID_VERBS.filter(v => v.b === b), 3));
+  const words = per.flat().map(v => ({ tr: v.tr, he: v.he, en: v.en, b: v.b, note: BINYAN_HINT[v.b] + '.' }));
+  return {
+    buckets: ids.map(b => ({ id: b, label: binyanLabel(b), sub: BINYAN_HE[b] })),
+    words: sortPick(words, words.length),
+  };
+}
+
+function sortStaticRound(set) {
+  return {
+    buckets: set.buckets,
+    words: sortPick(set.words, SORT_SESSION_SIZE).map(w => ({ ...w, note: w.note || set.why?.[w.b] })),
+  };
+}
+
+function sortPick(arr, n) { return [...arr].sort(() => Math.random() - 0.5).slice(0, n); }
+
+const SORT_SETS = [
+  { id: 'gender',  label: '👫 Masculine or feminine?',   sub: 'Nouns, including the tricky plurals', make: sortGenderRound },
+  { id: 'tense',   label: '⏳ Past, present or future?', sub: 'Verb forms from your conjugation tables', make: sortTenseRound },
+  { id: 'binyan',  label: '🏗️ Which binyan?',            sub: 'Infinitives into their binyan', make: sortBinyanRound },
+  { id: 'adverbs', label: '🏃 What kind of adverb?',     sub: 'When, how often, how, how much', make: () => sortStaticRound(SORT_ADVERBS) },
+  { id: 'little',  label: '🔗 What kind of word?',       sub: 'Preposition, linking word or question word', make: () => sortStaticRound(SORT_LITTLE_WORDS) },
+];
+
+let sortState = { view: 'setup', set: null, round: null, idx: 0, correct: 0, wrong: 0, placed: {}, answered: false };
+
+function startSort() {
+  rememberPracticeOrigin();
+  showScreen('sortScreen');
+  renderSortSetup();
+}
+
+function exitSort() {
+  if (sortState.view !== 'setup') { renderSortSetup(); return; }
+  leavePractice();
+}
+
+function renderSortSetup() {
+  sortState.view = 'setup';
+  document.getElementById('sortProgressText').textContent = '';
+  document.getElementById('sortProgressFill').style.width = '0%';
+  const area = document.getElementById('sortCardArea');
+  area.innerHTML = `
+    <div class="trans-setup">
+      <div class="trans-setup-title">🗂️ Sort it</div>
+      <div class="trans-setup-sub">Tap the column each word belongs to. Keys 1–4 work too.</div>
+      <div class="trans-topic-grid">
+        ${SORT_SETS.map(st => `<button class="trans-topic-btn" onclick="beginSort('${st.id}')">
+           <span>${escH(st.label)}</span><span class="trans-topic-count">${escH(st.sub)}</span>
+         </button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function beginSort(setId) {
+  const set = SORT_SETS.find(st => st.id === setId);
+  const round = set.make();
+  sortState = { view: 'card', set: setId, round, idx: 0, correct: 0, wrong: 0,
+    placed: Object.fromEntries(round.buckets.map(b => [b.id, []])), answered: false };
+  renderSortCard();
+}
+
+function renderSortCard() {
+  const { round, idx } = sortState;
+  const total = round.words.length;
+  if (idx >= total) { renderSortSummary(); return; }
+  const w = round.words[idx];
+  sortState.answered = false;
+  document.getElementById('sortProgressText').textContent = `${idx + 1} / ${total}`;
+  document.getElementById('sortProgressFill').style.width = `${(idx / total) * 100}%`;
+
+  const buckets = round.buckets.map((b, k) => `
+    <button class="sort-bucket" id="sortBucket_${b.id}" onclick="sortPlace('${b.id}')">
+      <span class="sort-bucket-key">${k + 1}</span>
+      <span class="sort-bucket-label">${escH(b.label)}</span>
+      <span class="sort-bucket-sub">${escH(b.sub)}</span>
+      <span class="sort-chips">${sortState.placed[b.id].map(p =>
+        `<span class="sort-chip${p.ok ? '' : ' bad'}">${escH(p.w.he || p.w.tr)}</span>`).join('')}</span>
+    </button>`).join('');
+
+  document.getElementById('sortCardArea').innerHTML = `
+    <div class="trans-sentence-card sort-word-card">
+      ${w.he ? `<div class="sort-word-he">${escH(w.he)}</div>` : ''}
+      <div class="sort-word-tr">${escH(w.tr)}</div>
+      <div class="gap-en">${escH(w.en)}</div>
+    </div>
+    <div class="sort-buckets cols-${round.buckets.length}">${buckets}</div>
+    <div class="gap-why" id="sortWhy"></div>
+    <div class="flash-btn-row" id="sortNextRow" style="display:none">
+      <button class="flash-btn flash-btn-next" id="sortNextBtn" onclick="sortNext()">Next →</button>
+    </div>`;
+}
+
+function sortPlace(bucketId) {
+  if (sortState.answered || sortState.view !== 'card') return;
+  sortState.answered = true;
+  const w = sortState.round.words[sortState.idx];
+  const ok = bucketId === w.b;
+  sortState.placed[w.b].push({ w, ok });
+  if (ok) sortState.correct++; else sortState.wrong++;
+
+  document.querySelectorAll('#sortCardArea .sort-bucket').forEach(b => { b.disabled = true; });
+  const right = document.getElementById(`sortBucket_${w.b}`);
+  right.classList.add('ok');
+  right.querySelector('.sort-chips').insertAdjacentHTML('beforeend',
+    `<span class="sort-chip new${ok ? '' : ' bad'}">${escH(w.he || w.tr)}</span>`);
+
+  if (ok) spawnConfetti(8);
+  else document.getElementById(`sortBucket_${bucketId}`).classList.add('bad');
+
+  // Right with nothing to explain: move on by itself. Otherwise show the note and wait.
+  const note = ok ? w.tip : w.note;
+  if (ok && !note) {
+    setTimeout(() => { if (sortState.answered && sortState.round.words[sortState.idx] === w) sortNext(); }, 700);
+    return;
+  }
+  if (note) {
+    const why = document.getElementById('sortWhy');
+    why.textContent = `💡 ${note}`;
+    why.classList.add('show');
+  }
+  document.getElementById('sortNextRow').style.display = '';
+  document.getElementById('sortNextBtn').focus();
+}
+
+function sortNext() {
+  if (!sortState.answered) return;
+  sortState.idx++;
+  renderSortCard();
+}
+
+function renderSortSummary() {
+  sortState.view = 'summary';
+  document.getElementById('sortProgressFill').style.width = '100%';
+  document.getElementById('sortProgressText').textContent = 'Done!';
+  const total = sortState.round.words.length;
+  const pct = Math.round((sortState.correct / Math.max(total, 1)) * 100);
+  const icon = pct >= 80 ? '🏆' : pct >= 50 ? '⭐' : '💪';
+  const title = pct >= 80 ? 'Excellent!' : pct >= 50 ? 'Good job!' : 'Keep practising!';
+  const mistakes = sortState.round.buckets.flatMap(b => sortState.placed[b.id].filter(p => !p.ok)
+    .map(p => `<div class="sort-review-line">${escH(p.w.he ? `${p.w.he} · ${p.w.tr}` : p.w.tr)} → ${escH(b.label)}</div>`));
+  document.getElementById('sortCardArea').innerHTML = `
+    <div class="flash-summary">
+      <div class="flash-summary-icon">${icon}</div>
+      <div class="flash-summary-title">${title}</div>
+      <div class="flash-summary-stats">
+        <div class="flash-stat"><div class="val">${sortState.correct}</div><div class="lbl">Correct</div></div>
+        <div class="flash-stat"><div class="val">${sortState.wrong}</div><div class="lbl">Wrong</div></div>
+      </div>
+      ${mistakes.length ? `<div class="sort-review"><div class="trans-answer-label">Review</div>${mistakes.join('')}</div>` : ''}
+      <button class="btn-continue-home" onclick="renderSortSetup()">Choose another set</button>
+      <button class="modal-btn" onclick="beginSort('${sortState.set}')" style="background:var(--blue);box-shadow:0 3px 0 var(--blue-d);margin-top:4px">Play Again</button>
+    </div>`;
+  spawnConfetti(24);
+}
+
+// Keyboard: 1–4 pick a bucket, Enter moves on.
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('sortScreen')?.classList.contains('active') || sortState.view !== 'card') return;
+  if (!sortState.answered && /^[1-4]$/.test(e.key)) {
+    const b = sortState.round.buckets[Number(e.key) - 1];
+    if (b) { e.preventDefault(); sortPlace(b.id); }
+  } else if (sortState.answered && e.key === 'Enter' && e.target.tagName !== 'BUTTON') {
+    e.preventDefault(); sortNext();
+  }
+});
 
 // ═══════════════════════════════════════════════════════════════
 // INIT
