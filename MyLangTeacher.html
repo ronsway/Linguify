@@ -848,6 +848,7 @@ html, body {
   overflow: hidden;
 }
 .gap-tr { font-size: 20px; font-weight: 900; color: var(--text); line-height: 1.5; }
+.gap-tr.gap-big { font-size: 34px; line-height: 1.7; }
 .gap-he { font-size: 22px; font-weight: 800; color: var(--text); direction: rtl; line-height: 1.6; margin-top: 8px; }
 .gap-en { font-size: 13px; font-weight: 700; color: var(--text-s); margin-top: 10px; }
 .gap-slot {
@@ -5169,6 +5170,8 @@ const GAP_TOPICS = [
   { id: 'order',   g: 3, label: '📶 Put it in order' },
   { id: 'read',    g: 3, label: '👀 Read it (Hebrew → transliteration)' },
   { id: 'spell',   g: 3, label: '✏️ Spell it (transliteration → Hebrew)' },
+  { id: 'vowel',   g: 3, label: '🔤 Vowel marks (בָּ בֶּ בִּ בֹּ בֻּ)' },
+  { id: 'nread',   g: 3, label: '📜 Read with vowel marks' },
 ];
 
 const GAP_ITEMS = [
@@ -6029,12 +6032,86 @@ function makeSceneItem() {
     why: `${SCENE_RELS[rel].o(g)[0].split('|')[0]} = ${SCENE_RELS[rel].en} the ${rel === 'ben' ? g.en + 's' : g.en}.`,
   };
 }
+// ── Vowel marks (niqqud) ───────────────────────────────────────
+// One letter + one mark → its sound. b/k/p change with the dot (dagesh): בּ b / ב v.
+const NIQQUD_LETTERS = [
+  ['בּ','b','bet'], ['ב','v','vet'], ['כּ','k','kaf'], ['כ','ch','chaf'], ['פּ','p','pe'], ['פ','f','fe'],
+  ['ל','l','lamed'], ['מ','m','mem'], ['נ','n','nun'], ['ר','r','resh'], ['שׁ','sh','shin'], ['שׂ','s','sin'],
+  ['ת','t','tav'], ['ד','d','dalet'], ['ג','g','gimel'], ['ז','z','zayin'], ['ס','s','samech'], ['ק','k','kuf'],
+  ['ה','h','he'], ['י','y','yud'], ['צ','ts','tsadi'], ['ח','ch','chet'],
+];
+const NIQQUD_VOWELS = [
+  { m:'ָ', v:'a', name:'kamats' },  { m:'ַ', v:'a', name:'patach' },
+  { m:'ֶ', v:'e', name:'segol' },   { m:'ֵ', v:'e', name:'tsere' },
+  { m:'ִ', v:'i', name:'chirik' },  { m:'ֹ', v:'o', name:'cholam' },
+  { m:'ֻ', v:'u', name:'kubuts' },
+  { m:'וּ', v:'u', name:'shuruk', after:true }, { m:'וֹ', v:'o', name:'cholam male', after:true },
+];
+function makeVowelItem() {
+  const [letter, c, lname] = pickRandom(NIQQUD_LETTERS);
+  const vw = pickRandom(NIQQUD_VOWELS);
+  const syllable = letter + vw.m;
+  const wrong = ['a', 'e', 'i', 'o', 'u'].filter(v => v !== vw.v).sort(() => Math.random() - 0.5).slice(0, 3);
+  const dageshNote = { b: 'with a dot בּ is b, without it ב is v', v: 'without a dot ב is v, with it בּ is b',
+    k: lname === 'kaf' ? 'with a dot כּ is k, without it כ is ch' : '', ch: lname === 'chaf' ? 'without a dot כ is ch, with it כּ is k' : '',
+    p: 'with a dot פּ is p, without it פ is f', f: 'without a dot פ is f, with it פּ is p' }[c];
+  return {
+    t: 'vowel', gen: true, key: syllable,
+    tr: `${syllable} → ___`, en: `The letter ${lname} with a vowel mark: how does it sound?`,
+    o: [vw.v, ...wrong].map(v => c + v),
+    why: `${vw.after ? vw.m : '◌' + vw.m} ${vw.name} sounds ${vw.v}, so ${syllable} = ${c}${vw.v}.${dageshNote ? ` ${lname[0].toUpperCase() + lname.slice(1)}: ${dageshNote}.` : ''}`,
+  };
+}
+
+// Whole words with vowel marks (many from the hunter poem, 6.8). Wrong options are misreadings: same consonants, other vowels.
+const NIQQUD_WORDS = [
+  ['צַיָּד','tsayad','hunter'], ['יַעַר','ya-ar','forest'], ['קֶשֶׁת','keshet','bow / rainbow'], ['נָהָר','nahar','river'],
+  ['כְּפָר','kfar','village'], ['חֲלוֹם','chalom','dream'], ['חֵץ','chets','arrow'], ['זוּג','zug','pair'],
+  ['בַּרְבּוּר','barbur','swan'], ['צָמֵא','tsame','thirsty'], ['רָעָב','ra-av','hunger'], ['דֶּרֶךְ','derech','way'],
+  ['לָקוּם','lakum','to get up'], ['לָצֵאת','latset','to go out'], ['לָשִׂים','lasim','to put'], ['לִישׁוֹן','lishon','to sleep'],
+  ['מִיָּד','miyad','right away'], ['נוֹצָה','notsa','feather'], ['לָבָן','lavan','white'], ['מָחָר','machar','tomorrow'],
+  ['עוֹלָם','olam','world'], ['כָּרִית','karit','pillow'], ['לַיְלָה','layla','night'], ['מַיִם','mayim','water'],
+  ['יָפֶה','yafe','beautiful'], ['גָּדוֹל','gadol','big'], ['קָטָן','katan','small'], ['סְעָרָה','se-ara','storm'],
+  ['עֶרֶב','erev','evening'], ['בֹּקֶר','boker','morning'], ['שָׁלוֹם','shalom','hello / peace'], ['תּוֹדָה','toda','thank you'],
+  ['סֵפֶר','sefer','book'], ['כֶּלֶב','kelev','dog'], ['יֶלֶד','yeled','boy'], ['חָתוּל','chatul','cat'],
+  ['שֻׁלְחָן','shulchan','table'], ['חַלּוֹן','chalon','window'], ['מִטָּה','mita','bed'], ['עִיר','ir','city'],
+  ['סַפָּה','sapa','sofa'], ['מְכוֹנִית','mechonit','car'], ['לִכְתּוֹב','lichtov','to write'], ['מְדַבֵּר','medaber','speaks'],
+  ['הִצְלִיחַ','hitsliach','succeeded'], ['חוֹזֵר','chozer','returns'], ['כּוֹעֵס','ko-es','angry'], ['נִסְעָר','nis-ar','upset'],
+];
+function misread(tr) {
+  const vowels = ['a', 'e', 'i', 'o', 'u'];
+  const idx = [...tr].map((ch, i) => vowels.includes(ch) ? i : -1).filter(i => i >= 0);
+  const chars = [...tr];
+  const n = 1 + Math.floor(Math.random() * Math.min(2, idx.length));
+  for (const i of [...idx].sort(() => Math.random() - 0.5).slice(0, n)) {
+    chars[i] = pickRandom(vowels.filter(v => v !== chars[i]));
+  }
+  return chars.join('');
+}
+function makeNiqqudWordItem() {
+  const [he, tr, en] = pickRandom(NIQQUD_WORDS);
+  const seen = new Set([normTranslit(tr)]), wrong = [];
+  for (let tries = 0; wrong.length < 3 && tries < 60; tries++) {
+    const m = misread(tr);
+    if (seen.has(normTranslit(m))) continue;
+    seen.add(normTranslit(m));
+    wrong.push(m);
+  }
+  if (wrong.length < 3) return null;
+  return {
+    t: 'nread', gen: true, key: he,
+    tr: `${he} → ___`, en,
+    o: [tr, ...wrong],
+    why: `${he} = ${tr} (${en}).`,
+  };
+}
 
 const GAP_GENERATORS = {
   num: makeNumberGapItem, adj: makeAdjectiveGapItem, poss: makePossessiveGapItem,
   vtense: makeTenseChangeItem, vwho: makeWhoItem, vbinyan: makeBinyanItem,
   opp: makeOppositeItem, order: makeOrderItem, read: makeReadItem, spell: makeSpellItem,
   contr: makeContractionItem, dual: makeDualItem, scene: makeSceneItem,
+  vowel: makeVowelItem, nread: makeNiqqudWordItem,
 };
 
 // Generates `count` items, avoiding repeated sentences where possible.
@@ -6145,7 +6222,7 @@ function renderGapCard() {
       <div class="trans-sentence-card">
         <div class="trans-sentence-label">Fill the gap</div>
         ${item.scene || ''}
-        <div class="gap-tr">${gapSentenceHtml(item.tr, 'gapSlotTr')}</div>
+        <div class="gap-tr${['vowel', 'nread', 'read'].includes(item.t) ? ' gap-big' : ''}">${gapSentenceHtml(item.tr, 'gapSlotTr')}</div>
         ${item.he ? `<div class="gap-he">${gapSentenceHtml(item.he, 'gapSlotHe')}</div>` : ''}
         <div class="gap-en">${escH(item.en)}</div>
         <div class="trans-topic-tag">${escH(topicLabel.replace(/^\S+\s/, ''))}</div>
