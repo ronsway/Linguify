@@ -3121,6 +3121,22 @@ function openVocab() {
   });
 }
 
+// Practice screens (flashcards, conjugation, translate, fill the gap) can be opened from
+// the home screen or from the vocabulary screen; closing one returns to where it came from.
+let practiceOrigin = 'home';
+function rememberPracticeOrigin() {
+  const active = document.querySelector('.screen.active')?.id;
+  if (active === 'homeScreen') practiceOrigin = 'home';
+  else if (active === 'vocabScreen') practiceOrigin = 'vocab';
+  // Re-entering from another practice screen (e.g. "Play again") keeps the original origin.
+}
+function practiceBackLabel() {
+  return practiceOrigin === 'vocab' ? 'Back to Vocabulary' : 'Back to Home';
+}
+function leavePractice() {
+  if (practiceOrigin === 'vocab') openVocab(); else goHome();
+}
+
 function openVocabAndPlay() {
   vocabData = loadVocab();
   if (vocabData.words.length === 0) {
@@ -3632,6 +3648,7 @@ function wireTransliterationSync(wordInput, translitInput) {
 let flashState = { cards: [], idx: 0, correct: 0, passed: 0, wrong: 0, revealed: false };
 
 function startFlashcards() {
+  rememberPracticeOrigin();
   vocabData = loadVocab();
   if (vocabData.words.length === 0) { openVocab(); return; }
   flashState = {
@@ -3645,7 +3662,7 @@ function startFlashcards() {
 }
 
 function exitFlashcards() {
-  openVocab();
+  leavePractice();
 }
 
 function renderFlashcard() {
@@ -3777,7 +3794,7 @@ function renderFlashSummary(area) {
         <div class="flash-stat"><div class="val">${flashState.passed}</div><div class="lbl">Passed</div></div>
         <div class="flash-stat"><div class="val">${flashState.wrong}</div><div class="lbl">Wrong</div></div>
       </div>
-      <button class="btn-continue-home" onclick="exitFlashcards()">Back to Vocabulary</button>
+      <button class="btn-continue-home" onclick="exitFlashcards()">${practiceBackLabel()}</button>
       <button class="modal-btn" onclick="startFlashcards()" style="background:var(--blue);box-shadow:0 3px 0 var(--blue-d);margin-top:4px">Practice Again</button>
     </div>`;
   spawnConfetti(24);
@@ -4490,6 +4507,7 @@ let conjPracticeAnswered = false;
 let conjPracticeStats = { correct: 0, wrong: 0 };
 
 function openConjugation() {
+  rememberPracticeOrigin();
   conjPracticeStats = { correct: 0, wrong: 0 };
   const isHe = state.currentLang === 'he';
   const langLabel = isHe ? '🇮🇱 Hebrew' : '🇵🇹 Portuguese';
@@ -4532,7 +4550,7 @@ function exitConjugation() {
     renderConjGridSetup();
     return;
   }
-  openVocab();
+  leavePractice();
 }
 
 function switchConjTense(tense) {
@@ -5257,13 +5275,14 @@ function parseGapOption(s) {
 }
 
 function startGap() {
+  rememberPracticeOrigin();
   showScreen('gapScreen');
   renderGapSetup();
 }
 
 function exitGap() {
   if (gapState.view !== 'setup') { renderGapSetup(); return; }
-  openVocab();
+  leavePractice();
 }
 
 function setGapMode(mode) {
@@ -5493,6 +5512,7 @@ let transState = { mode: 'toEn', topic: 'all', sentences: [], idx: 0, correct: 0
 const TRANS_SESSION_SIZE = 10;
 
 function startTranslate() {
+  rememberPracticeOrigin();
   if (state.currentLang === 'he') {
     showScreen('translateScreen');
     renderTranslateSetup();
@@ -5503,7 +5523,7 @@ function startTranslate() {
 
 function exitTranslate() {
   if (state.currentLang === 'he' && transState.view !== 'setup') { renderTranslateSetup(); return; }
-  openVocab();
+  leavePractice();
 }
 
 function renderTranslateSetup() {
@@ -5727,7 +5747,7 @@ function renderTranslateSummary(area) {
   const pct   = Math.round((transState.correct / Math.max(total, 1)) * 100);
   const icon  = pct >= 80 ? '🏆' : pct >= 50 ? '⭐' : '💪';
   const title = pct >= 80 ? 'Excellent!' : pct >= 50 ? 'Good job!' : 'Keep practising!';
-  const backLabel = state.currentLang === 'he' ? 'Choose another topic' : 'Back to Vocabulary';
+  const backLabel = state.currentLang === 'he' ? 'Choose another topic' : practiceBackLabel();
   area.innerHTML = `
     <div class="flash-summary">
       <div class="flash-summary-icon">${icon}</div>
