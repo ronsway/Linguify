@@ -797,6 +797,86 @@ html, body {
   padding: 4px 2px 10px;
 }
 
+/* ── CONJUGATION GRID ────────────────────────────────────── */
+.cg-wrap { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }
+.cg-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.cg-section-label {
+  font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.55);
+  text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px;
+}
+.cg-verb-list { display: flex; flex-direction: column; gap: 6px; }
+.cg-verb-btn {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px;
+  width: 100%; padding: 10px 14px;
+  border: 2px solid rgba(255,255,255,0.18); border-radius: 12px;
+  background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; text-align: left;
+  font-family: 'Nunito', sans-serif; transition: background 0.15s;
+}
+.cg-verb-btn:hover { background: rgba(255,255,255,0.18); }
+.cg-verb-btn .cg-v-tr { font-size: 15px; font-weight: 900; }
+.cg-verb-btn .cg-v-he { font-size: 17px; font-weight: 800; direction: rtl; justify-self: end; }
+.cg-verb-btn .cg-v-en { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.6); }
+.cg-verb-btn .cg-v-meta { font-size: 11px; font-weight: 800; color: var(--gold); justify-self: end; }
+.cg-empty { color: rgba(255,255,255,0.6); font-weight: 700; font-size: 14px; text-align: center; padding: 12px; }
+.cg-head {
+  background: #fff; border-radius: 20px; padding: 16px 18px; text-align: center;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+.cg-head-he { font-size: 30px; font-weight: 900; color: var(--text); direction: rtl; }
+.cg-head-tr { font-size: 16px; font-weight: 800; color: var(--text); }
+.cg-head-en { font-size: 13px; font-weight: 700; color: var(--text-s); }
+.cg-rows { display: flex; flex-direction: column; gap: 8px; }
+.cg-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: start; }
+.cg-label { color: #fff; font-weight: 900; font-size: 14px; line-height: 1.2; padding-top: 10px; }
+.cg-label small { display: block; font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.55); }
+.cg-input {
+  width: 100%; padding: 10px 12px; font-size: 16px; font-weight: 800;
+  font-family: 'Nunito', sans-serif; color: var(--text);
+  border: 3px solid rgba(255,255,255,0.3); border-radius: 12px;
+  background: rgba(255,255,255,0.95); outline: none;
+}
+.cg-input:focus { border-color: var(--gold); }
+.cg-input.given { background: var(--gold-l); border-color: var(--gold); color: var(--gold-d); }
+.cg-input.ok  { background: var(--green-l); border-color: var(--green); }
+.cg-input.bad { background: var(--red-l); border-color: var(--red); }
+.cg-fix { font-size: 13px; font-weight: 800; color: var(--green-l); margin: 3px 0 0 4px; }
+.cg-score { text-align: center; color: #fff; font-weight: 900; font-size: 18px; }
+
+/* ── FILL THE GAP ────────────────────────────────────────── */
+#gapScreen {
+  background: linear-gradient(160deg, #2a1a3a 0%, #3d1f5c 45%, #1a4a7a 100%);
+  overflow: hidden;
+}
+.gap-tr { font-size: 20px; font-weight: 900; color: var(--text); line-height: 1.5; }
+.gap-he { font-size: 22px; font-weight: 800; color: var(--text); direction: rtl; line-height: 1.6; margin-top: 8px; }
+.gap-en { font-size: 13px; font-weight: 700; color: var(--text-s); margin-top: 10px; }
+.gap-slot {
+  display: inline-block; min-width: 64px; padding: 0 8px; margin: 0 2px;
+  border-bottom: 3px solid var(--purple); border-radius: 6px;
+  color: var(--purple-d); background: #f6ecff; text-align: center;
+}
+.gap-slot.ok  { border-color: var(--green); color: var(--green-d); background: var(--green-l); }
+.gap-slot.bad { border-color: var(--red);   color: var(--red);     background: var(--red-l); }
+.gap-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gap-opt {
+  padding: 12px 10px; border-radius: 14px; cursor: pointer;
+  border: 2px solid var(--border); border-bottom-width: 4px; background: #fff;
+  font-family: 'Nunito', sans-serif; color: var(--text); text-align: center;
+  transition: transform 0.1s;
+}
+.gap-opt:active:not(:disabled) { transform: translateY(2px); }
+.gap-opt .gap-opt-tr { display: block; font-size: 16px; font-weight: 900; }
+.gap-opt .gap-opt-he { display: block; font-size: 15px; font-weight: 700; color: var(--text-s); direction: rtl; }
+.gap-opt.selected { border-color: var(--purple); background: #f6ecff; }
+.gap-opt.ok  { border-color: var(--green); background: var(--green-l); }
+.gap-opt.bad { border-color: var(--red);   background: var(--red-l); }
+.gap-opt:disabled { cursor: default; }
+.gap-why {
+  display: none; background: rgba(255,255,255,0.12); color: #fff;
+  border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; line-height: 1.5;
+}
+.gap-why.show { display: block; }
+
 /* ── TRANSLATE GAME SCREEN ───────────────────────────────── */
 #translateScreen {
   background: linear-gradient(160deg, #1a2a3a 0%, #0d3a5c 40%, #1a4a7a 100%);
@@ -825,6 +905,88 @@ html, body {
   color: var(--text);
   line-height: 1.4;
 }
+.trans-topic-tag {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--blue-l);
+  color: var(--blue-d);
+  font-size: 12px;
+  font-weight: 800;
+}
+.trans-input-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+}
+.trans-answer-box {
+  display: none;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.5;
+}
+.trans-answer-box.show { display: block; }
+.trans-answer-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-s);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-top: 8px;
+}
+.trans-answer-label:first-child { margin-top: 0; }
+.trans-answer-he { font-size: 20px; font-weight: 900; direction: rtl; text-align: right; }
+.trans-word-bad  { background: var(--red-l); color: var(--red); border-radius: 6px; padding: 0 3px; text-decoration: line-through; }
+.trans-word-fix  { background: var(--green-l); color: var(--green-d); border-radius: 6px; padding: 0 3px; }
+.trans-override-btn {
+  margin-top: 10px;
+  background: none;
+  border: none;
+  color: var(--blue-d);
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+}
+.trans-setup {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.trans-setup-title { font-size: 20px; font-weight: 900; color: #fff; }
+.trans-setup-sub { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.6); margin-top: -6px; }
+.trans-topic-grid { display: flex; flex-direction: column; gap: 8px; }
+.trans-topic-btn, .trans-mode-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+.trans-topic-btn:hover, .trans-mode-btn:hover { background: rgba(255,255,255,0.2); }
+.trans-topic-btn.all { background: var(--green); border-color: var(--green); box-shadow: 0 4px 0 var(--green-d); }
+.trans-topic-count { font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 700; }
+.trans-setup-divider { height: 1px; background: rgba(255,255,255,0.15); margin: 6px 0; }
 
 /* ── HOME NAV ROW ─────────────────────────────────────────── */
 .home-nav-row {
@@ -1391,6 +1553,7 @@ html, body {
     <button class="vocab-action-btn" id="btnPlayFlash" onclick="startFlashcards()">🃏 Flashcards</button>
     <button class="vocab-action-btn" onclick="openConjugation()">📝 Conjugation</button>
     <button class="vocab-action-btn" onclick="startTranslate()">🌐 Translate</button>
+    <button class="vocab-action-btn" id="btnGapVocab" onclick="startGap()">🧩 Fill the gap</button>
   </div>
   <div class="flash-progress-bar-wrap"><div class="flash-progress-bar-fill" id="vocabProgressBar" style="width:0%"></div></div>
   <div class="vocab-content" id="vocabContent"></div>
@@ -1423,6 +1586,7 @@ html, body {
   <div class="conj-tense-tabs" id="conjTenseTabs"></div>
   <div class="conj-table-wrap" id="conjTableWrap"></div>
   <div class="flash-card-area" id="conjPracticeArea" style="display:none"></div>
+  <div class="flash-card-area" id="conjGridArea" style="display:none;justify-content:flex-start"></div>
 </div>
 
 <!-- ── TRANSLATE GAME SCREEN ─────────────────────────────── -->
@@ -1434,6 +1598,17 @@ html, body {
   </div>
   <div class="flash-progress-bar-wrap"><div class="flash-progress-bar-fill" id="transProgressFill" style="width:0%"></div></div>
   <div class="flash-card-area" id="transCardArea"></div>
+</div>
+
+<!-- ── FILL THE GAP SCREEN ───────────────────────────────── -->
+<div id="gapScreen" class="screen">
+  <div class="flash-topbar">
+    <button class="btn-close" onclick="exitGap()">✕</button>
+    <div class="flash-title" id="gapTitle">🧩 Fill the gap</div>
+    <div class="flash-progress-text" id="gapProgressText"></div>
+  </div>
+  <div class="flash-progress-bar-wrap"><div class="flash-progress-bar-fill" id="gapProgressFill" style="width:0%"></div></div>
+  <div class="flash-card-area" id="gapCardArea"></div>
 </div>
 
 <!-- Streak modal -->
@@ -2036,6 +2211,7 @@ function renderFlashcardHomeSection(container) {
       <button class="lesson-btn active" onclick="openVocabAndPlay()" title="Flashcards">🃏</button>
       <button class="lesson-btn" style="background:var(--blue);box-shadow:var(--shadow) var(--blue-d)" onclick="openConjugation()" title="Verb Conjugation">📝</button>
       <button class="lesson-btn" style="background:var(--orange);box-shadow:var(--shadow) #c06000" onclick="startTranslate()" title="Translate">🌐</button>
+      ${state.currentLang === 'he' ? '<button class="lesson-btn" style="background:var(--purple);box-shadow:var(--shadow) var(--purple-d)" onclick="startGap()" title="Fill the gap">🧩</button>' : ''}
     </div>
   `;
   container.appendChild(section);
@@ -2937,6 +3113,7 @@ function openVocab() {
   showScreen('vocabScreen');
   const langLabel = state.currentLang === 'pt' ? 'Portuguese' : 'Hebrew';
   document.getElementById('vocabScreenTitle').textContent = `📚 ${langLabel} Vocabulary`;
+  document.getElementById('btnGapVocab').style.display = state.currentLang === 'he' ? '' : 'none';
   renderVocab();
   const requestedLanguage = state.currentLang;
   loadRemoteSuggestions(requestedLanguage).then(() => {
@@ -3668,6 +3845,274 @@ const HE_CONJUGATIONS = {
 };
 
 // ═══════════════════════════════════════════════════════════════
+// HEBREW CONJUGATION GRID DATA (verbs from class)
+// ═══════════════════════════════════════════════════════════════
+// Forms are transliterated and space-separated, in pronoun order:
+//   past / future: ani ata at hu hi anachnu atem aten hem/hen
+//   present:       m.sg f.sg m.pl f.pl
+// "a|b" = both accepted (first is shown). Future "aten" accepts the formal -na form and the everyday form.
+const HE_BINYANIM = [
+  { id: 'paal',     label: "Pa'al" },
+  { id: 'piel',     label: "Pi'el" },
+  { id: 'pual',     label: "Pu'al" },
+  { id: 'hifil',    label: "Hif'il" },
+  { id: 'nifal',    label: "Nif'al" },
+  { id: 'hitpael',  label: "Hitpa'el" },
+];
+const HE_GRID_TENSES = [
+  { id: 'past',    label: '⏮ Past' },
+  { id: 'present', label: '▶ Present' },
+  { id: 'future',  label: '⏭ Future' },
+];
+const HE_GRID_PRONOUNS = {
+  past:    [['ani','אני'],['ata','אתה'],['at','את'],['hu','הוא'],['hi','היא'],['anachnu','אנחנו'],['atem','אתם'],['aten','אתן'],['hem / hen','הם / הן']],
+  future:  [['ani','אני'],['ata','אתה'],['at','את'],['hu','הוא'],['hi','היא'],['anachnu','אנחנו'],['atem','אתם'],['aten','אתן'],['hem / hen','הם / הן']],
+  present: [['ani / ata / hu','m. sg'],['ani / at / hi','f. sg'],['anachnu / atem / hem','m. pl'],['anachnu / aten / hen','f. pl']],
+};
+
+const HE_GRID_VERBS = [
+  // ── Pa'al ──
+  { b:'paal', tr:'lichtov', he:'לכתוב', en:'to write',
+    past:'katavti katavta katavt katav katva katavnu katavtem katavten katvu', present:'kotev kotevet kotvim kotvot',
+    future:'echtov tichtov tichtevi yichtov tichtov nichtov tichtevu tichtovna|tichtevu yichtevu' },
+  { b:'paal', tr:'lishmor', he:'לשמור', en:'to keep',
+    past:'shamarti shamarta shamart shamar shamra shamarnu shamartem shamarten shamru', present:'shomer shomeret shomrim shomrot',
+    future:'eshmor tishmor tishmeri yishmor tishmor nishmor tishmeru tishmorna|tishmeru yishmeru' },
+  { b:'paal', tr:'lishbor', he:'לשבור', en:'to break',
+    past:'shavarti shavarta shavart shavar shavra shavarnu shavartem shavarten shavru', present:'shover shoveret shovrim shovrot',
+    future:'eshbor tishbor tishberi yishbor tishbor nishbor tishberu tishborna|tishberu yishberu' },
+  { b:'paal', tr:'limkor', he:'למכור', en:'to sell',
+    past:'macharti macharta machart machar machra macharnu machartem macharten machru', present:'mocher mocheret mochrim mochrot',
+    future:'emkor timkor timkeri yimkor timkor nimkor timkeru timkorna|timkeru yimkeru' },
+  { b:'paal', tr:'liftor', he:'לפתור', en:'to solve',
+    past:'patarti patarta patart patar patra patarnu patartem patarten patru', present:'poter poteret potrim potrot',
+    future:'eftor tiftor tifteri yiftor tiftor niftor tifteru tiftorna|tifteru yifteru' },
+  { b:'paal', tr:'lisbol', he:'לסבול', en:'to suffer',
+    past:'savalti savalta savalt saval savla savalnu savaltem savalten savlu', present:'sovel sovelet sovlim sovlot',
+    future:'esbol tisbol tisbeli yisbol tisbol nisbol tisbelu tisbolna|tisbelu yisbelu' },
+  { b:'paal', tr:'lishpoch', he:'לשפוך', en:'to pour',
+    past:'shafachti shafachta shafacht shafach shafcha shafachnu shafachtem shafachten shafchu', present:'shofech shofechet shofchim shofchot',
+    future:'eshpoch tishpoch tishpechi yishpoch tishpoch nishpoch tishpechu tishpochna|tishpechu yishpechu' },
+  { b:'paal', tr:'ligrom', he:'לגרום', en:'to cause',
+    past:'garamti garamta garamt garam garma garamnu garamtem garamten garmu', present:'gorem goremet gormim gormot',
+    future:'egrom tigrom tigremi yigrom tigrom nigrom tigremu tigromna|tigremu yigremu' },
+  { b:'paal', tr:'likshor', he:'לקשור', en:'to tie',
+    past:'kasharti kasharta kashart kashar kashra kasharnu kashartem kasharten kashru', present:'kosher kosheret koshrim koshrot',
+    future:'ekshor tikshor tiksheri yikshor tikshor nikshor tiksheru tikshorna|tiksheru yiksheru' },
+  { b:'paal', tr:'lilmod', he:'ללמוד', en:'to learn',
+    past:'lamadti lamadta lamadt lamad lamda lamadnu lamadtem lamadten lamdu', present:'lomed lomedet lomdim lomdot',
+    future:'elmad tilmad tilmedi yilmad tilmad nilmad tilmedu tilmadna|tilmedu yilmedu' },
+  { b:'paal', tr:'lishol', he:'לשאול', en:'to ask',
+    past:'sha-alti sha-alta sha-alt sha-al sha-ala sha-alnu sha-altem sha-alten sha-alu', present:'sho-el sho-elet sho-alim sho-alot',
+    future:'esh-al tish-al tish-ali yish-al tish-al nish-al tish-alu tish-alna|tish-alu yish-alu' },
+  { b:'paal', tr:'la-avod', he:'לעבוד', en:'to work',
+    past:'avadti|avadeti avadta|avadeta avadt|avadet avad avda avadnu avadtem|avadetem avadten|avadeten avdu', present:'oved ovedet ovdim ovdot',
+    future:'e-evod ta-avod ta-avdi ya-avod ta-avod na-avod ta-avdu ta-avodna|ta-avdu ya-avdu' },
+  { b:'paal', tr:'la-amod', he:'לעמוד', en:'to stand',
+    past:'amadti|amadeti amadta|amadeta amadt|amadet amad amda amadnu amadtem|amadetem amadten|amadeten amdu', present:'omed omedet omdim omdot',
+    future:'e-emod ta-amod ta-amdi ya-amod ta-amod na-amod ta-amdu ta-amodna|ta-amdu ya-amdu' },
+  { b:'paal', tr:'la-azor', he:'לעזור', en:'to help',
+    past:'azarti azarta azart azar azra azarnu azartem azarten azru', present:'ozer ozeret ozrim ozrot',
+    future:'e-ezor ta-azor ta-azri ya-azor ta-azor na-azor ta-azru ta-azorna|ta-azru ya-azru' },
+  { b:'paal', tr:'la-atsor', he:'לעצור', en:'to stop',
+    past:'atsarti atsarta atsart atsar atsra atsarnu atsartem atsarten atsru', present:'otser otseret otsrim otsrot',
+    future:'e-etsor ta-atsor ta-atsri ya-atsor ta-atsor na-atsor ta-atsru ta-atsorna|ta-atsru ya-atsru' },
+  { b:'paal', tr:'lachshov', he:'לחשוב', en:'to think',
+    past:'chashavti chashavta chashavt chashav chashva chashavnu chashavtem chashavten chashvu', present:'choshev choshevet choshvim choshvot',
+    future:'echshov tachshov tachshevi yachshov tachshov nachshov tachshevu tachshovna|tachshevu yachshevu' },
+  { b:'paal', tr:'le-eroz', he:'לארוז', en:'to pack',
+    past:'arazti arazta arazt araz arza araznu araztem arazten arzu', present:'orez orezet orzim orzot',
+    future:'e-eroz te-eroz te-erzi ye-eroz te-eroz ne-eroz te-erzu te-erozna|te-erzu ye-erzu' },
+  { b:'paal', tr:'lalechet', he:'ללכת', en:'to go / to walk',
+    past:'halachti halachta halacht halach halcha halachnu halachtem halachten halchu', present:'holech holechet holchim holchot',
+    future:'elech telech telchi yelech telech nelech telchu telechna|telchu yelchu' },
+  { b:'paal', tr:'lashevet', he:'לשבת', en:'to sit',
+    past:'yashavti yashavta yashavt yashav yashva yashavnu yashavtem yashavten yashvu', present:'yoshev yoshevet yoshvim yoshvot',
+    future:'eshev teshev teshvi yeshev teshev neshev teshvu teshevna|teshvu yeshvu' },
+  { b:'paal', tr:'lakachat', he:'לקחת', en:'to take',
+    past:'lakachti lakachta lakacht lakach lakcha lakachnu lakachtem lakachten lakchu', present:'lokeach lokachat lokchim lokchot',
+    future:'ekach tikach tikchi yikach tikach nikach tikchu tikachna|tikchu yikchu' },
+  { b:'paal', tr:'lirot', he:'לראות', en:'to see',
+    past:'ra-iti ra-ita ra-it ra-a ra-ata ra-inu re-item|ra-item re-iten|ra-iten ra-u', present:'ro-e ro-a ro-im ro-ot',
+    future:'er-e tir-e tir-i yir-e tir-e nir-e tir-u tir-ena|tir-u yir-u' },
+  { b:'paal', tr:'lirtsot', he:'לרצות', en:'to want',
+    past:'ratsiti ratsita ratsit ratsa ratsta ratsinu retsitem|ratsitem retsiten|ratsiten ratsu', present:'rotse rotsa rotsim rotsot',
+    future:'ertse tirtse tirtsi yirtse tirtse nirtse tirtsu tirtsena|tirtsu yirtsu' },
+  { b:'paal', tr:'lihiyot', he:'להיות', en:'to be',
+    past:'hayiti hayita hayit haya hayta hayinu heyitem|hayitem heyiten|hayiten hayu',
+    future:'ehye tihye tihyi yihye tihye nihye tihyu tihyena|tihyu yihyu' },
+
+  // ── Pi'el ──
+  { b:'piel', tr:'ledaber', he:'לדבר', en:'to speak',
+    past:'dibarti dibarta dibart diber dibra dibarnu dibartem dibarten dibru', present:'medaber medaberet medabrim medabrot',
+    future:'adaber tedaber tedabri yedaber tedaber nedaber tedabru tedaberna|tedabru yedabru' },
+  { b:'piel', tr:'lesaper', he:'לספר', en:'to tell',
+    past:'siparti siparta sipart siper sipra siparnu sipartem siparten sipru', present:'mesaper mesaperet mesaprim mesaprot',
+    future:'asaper tesaper tesapri yesaper tesaper nesaper tesapru tesaperna|tesapru yesapru' },
+  { b:'piel', tr:'letargem', he:'לתרגם', en:'to translate',
+    past:'tirgamti tirgamta tirgamt tirgem tirgema tirgamnu tirgamtem tirgamten tirgemu', present:'metargem metargemet metargemim metargemot',
+    future:'atargem tetargem tetargemi yetargem tetargem netargem tetargemu tetargemna|tetargemu yetargemu' },
+  { b:'piel', tr:'lemaher', he:'למהר', en:'to hurry',
+    past:'miharti miharta mihart miher mihara miharnu mihartem miharten miharu', present:'memaher memaheret memaharim memaharot',
+    future:'amaher temaher temahari yemaher temaher nemaher temaharu temaherna|temaharu yemaharu' },
+  { b:'piel', tr:'lekabel', he:'לקבל', en:'to receive / to accept',
+    past:'kibalti kibalta kibalt kibel kibla kibalnu kibaltem kibalten kiblu', present:'mekabel mekabelet mekablim mekablot',
+    future:'akabel tekabel tekabli yekabel tekabel nekabel tekablu tekabelna|tekablu yekablu' },
+  { b:'piel', tr:'lenahel', he:'לנהל', en:'to manage',
+    past:'nihalti nihalta nihalt nihel nihala nihalnu nihaltem nihalten nihalu', present:'menahel menahelet menahalim menahalot',
+    future:'anahel tenahel tenahali yenahel tenahel nenahel tenahalu tenahelna|tenahalu yenahalu' },
+  { b:'piel', tr:'leshaper', he:'לשפר', en:'to improve',
+    past:'shiparti shiparta shipart shiper shipra shiparnu shipartem shiparten shipru', present:'meshaper meshaperet meshaprim meshaprot',
+    future:'ashaper teshaper teshapri yeshaper teshaper neshaper teshapru teshaperna|teshapru yeshapru' },
+  { b:'piel', tr:'levashel', he:'לבשל', en:'to cook',
+    past:'bishalti bishalta bishalt bishel bishla bishalnu bishaltem bishalten bishlu', present:'mevashel mevashelet mevashlim mevashlot',
+    future:'avashel tevashel tevashli yevashel tevashel nevashel tevashlu tevashelna|tevashlu yevashlu' },
+  { b:'piel', tr:'lesader', he:'לסדר', en:'to organize',
+    past:'sidarti sidarta sidart sider sidra sidarnu sidartem sidarten sidru', present:'mesader mesaderet mesadrim mesadrot',
+    future:'asader tesader tesadri yesader tesader nesader tesadru tesaderna|tesadru yesadru' },
+  { b:'piel', tr:'leshachrer', he:'לשחרר', en:'to release / to let go',
+    past:'shichrarti shichrarta shichrart shichrer shichrera shichrarnu shichrartem shichrarten shichreru', present:'meshachrer meshachreret meshachrerim meshachrerot',
+    future:'ashachrer teshachrer teshachreri yeshachrer teshachrer neshachrer teshachreru teshachrerna|teshachreru yeshachreru' },
+  { b:'piel', tr:'leshaker', he:'לשקר', en:'to lie',
+    past:'shikarti shikarta shikart shiker shikra shikarnu shikartem shikarten shikru', present:'meshaker meshakeret meshakrim meshakrot',
+    future:'ashaker teshaker teshakri yeshaker teshaker neshaker teshakru teshakerna|teshakru yeshakru' },
+  { b:'piel', tr:'levaker', he:'לבקר', en:'to visit',
+    past:'bikarti bikarta bikart biker bikra bikarnu bikartem bikarten bikru', present:'mevaker mevakeret mevakrim mevakrot',
+    future:'avaker tevaker tevakri yevaker tevaker nevaker tevakru tevakerna|tevakru yevakru' },
+  { b:'piel', tr:'letachnen', he:'לתכנן', en:'to plan',
+    past:'tichnanti tichnanta tichnant tichnen tichnena tichnanu tichnantem tichnanten tichnenu', present:'metachnen metachnenet metachnenim metachnenot',
+    future:'atachnen tetachnen tetachneni yetachnen tetachnen netachnen tetachnenu tetachnenna|tetachnenu yetachnenu' },
+
+  // ── Pu'al (passive of Pi'el, no infinitive: shown by the "hu" past form) ──
+  { b:'pual', tr:'supar', he:'סופר', en:'was told (passive of lesaper)',
+    past:'suparti suparta supart supar supra suparnu supartem suparten supru', present:'mesupar mesuperet mesuparim mesuparot',
+    future:'asupar tesupar tesupri yesupar tesupar nesupar tesupru tesuparna|tesupru yesupru' },
+  { b:'pual', tr:'bushal', he:'בושל', en:'was cooked (passive of levashel)',
+    past:'bushalti bushalta bushalt bushal bushla bushalnu bushaltem bushalten bushlu', present:'mevushal mevushelet mevushalim mevushalot',
+    future:'avushal tevushal tevushli yevushal tevushal nevushal tevushlu tevushalna|tevushlu yevushlu' },
+  { b:'pual', tr:'sudar', he:'סודר', en:'was organized (passive of lesader)',
+    past:'sudarti sudarta sudart sudar sudra sudarnu sudartem sudarten sudru', present:'mesudar mesuderet mesudarim mesudarot',
+    future:'asudar tesudar tesudri yesudar tesudar nesudar tesudru tesudarna|tesudru yesudru' },
+  { b:'pual', tr:'shuchrar', he:'שוחרר', en:'was released (passive of leshachrer)',
+    past:'shuchrarti shuchrarta shuchrart shuchrar shuchrera shuchrarnu shuchrartem shuchrarten shuchreru', present:'meshuchrar meshuchreret meshuchrarim meshuchrarot',
+    future:'ashuchrar teshuchrar teshuchreri yeshuchrar teshuchrar neshuchrar teshuchreru teshuchrarna|teshuchreru yeshuchreru' },
+
+  // ── Hif'il ──
+  { b:'hifil', tr:'lehakshiv', he:'להקשיב', en:'to listen',
+    past:'hikshavti hikshavta hikshavt hikshiv hikshiva hikshavnu hikshavtem hikshavten hikshivu', present:'makshiv makshiva makshivim makshivot',
+    future:'akshiv takshiv takshivi yakshiv takshiv nakshiv takshivu takshevna|takshivu yakshivu' },
+  { b:'hifil', tr:'lehalbish', he:'להלביש', en:'to dress (someone)',
+    past:'hilbashti hilbashta hilbasht hilbish hilbisha hilbashnu hilbashtem hilbashten hilbishu', present:'malbish malbisha malbishim malbishot',
+    future:'albish talbish talbishi yalbish talbish nalbish talbishu talbeshna|talbishu yalbishu' },
+  { b:'hifil', tr:'lehargish', he:'להרגיש', en:'to feel',
+    past:'hirgashti hirgashta hirgasht hirgish hirgisha hirgashnu hirgashtem hirgashten hirgishu', present:'margish margisha margishim margishot',
+    future:'argish targish targishi yargish targish nargish targishu targeshna|targishu yargishu' },
+  { b:'hifil', tr:'lehatchil', he:'להתחיל', en:'to start',
+    past:'hitchalti hitchalta hitchalt hitchil hitchila hitchalnu hitchaltem hitchalten hitchilu', present:'matchil matchila matchilim matchilot',
+    future:'atchil tatchil tatchili yatchil tatchil natchil tatchilu tatchelna|tatchilu yatchilu' },
+  { b:'hifil', tr:'lehafsik', he:'להפסיק', en:'to stop (doing)',
+    past:'hifsakti hifsakta hifsakt hifsik hifsika hifsaknu hifsaktem hifsakten hifsiku', present:'mafsik mafsika mafsikim mafsikot',
+    future:'afsik tafsik tafsiki yafsik tafsik nafsik tafsiku tafsekna|tafsiku yafsiku' },
+  { b:'hifil', tr:'lehamshich', he:'להמשיך', en:'to continue',
+    past:'himshachti himshachta himshacht himshich himshicha himshachnu himshachtem himshachten himshichu', present:'mamshich mamshicha mamshichim mamshichot',
+    future:'amshich tamshich tamshichi yamshich tamshich namshich tamshichu tamshechna|tamshichu yamshichu' },
+  { b:'hifil', tr:'lehazmin', he:'להזמין', en:'to invite / to order',
+    past:'hizmanti hizmanta hizmant hizmin hizmina hizmanu hizmantem hizmanten hizminu', present:'mazmin mazmina mazminim mazminot',
+    future:'azmin tazmin tazmini yazmin tazmin nazmin tazminu tazmenna|tazminu yazminu' },
+  { b:'hifil', tr:'lehatmid', he:'להתמיד', en:'to persist',
+    past:'hitmadti hitmadta hitmadt hitmid hitmida hitmadnu hitmadtem hitmadten hitmidu', present:'matmid matmida matmidim matmidot',
+    future:'atmid tatmid tatmidi yatmid tatmid natmid tatmidu tatmedna|tatmidu yatmidu' },
+  { b:'hifil', tr:'lehafrid', he:'להפריד', en:'to separate',
+    past:'hifradti hifradta hifradt hifrid hifrida hifradnu hifradtem hifradten hifridu', present:'mafrid mafrida mafridim mafridot',
+    future:'afrid tafrid tafridi yafrid tafrid nafrid tafridu tafredna|tafridu yafridu' },
+  { b:'hifil', tr:'lehashmid', he:'להשמיד', en:'to destroy',
+    past:'hishmadti hishmadta hishmadt hishmid hishmida hishmadnu hishmadtem hishmadten hishmidu', present:'mashmid mashmida mashmidim mashmidot',
+    future:'ashmid tashmid tashmidi yashmid tashmid nashmid tashmidu tashmedna|tashmidu yashmidu' },
+  { b:'hifil', tr:'lehafchid', he:'להפחיד', en:'to scare',
+    past:'hifchadti hifchadta hifchadt hifchid hifchida hifchadnu hifchadtem hifchadten hifchidu', present:'mafchid mafchida mafchidim mafchidot',
+    future:'afchid tafchid tafchidi yafchid tafchid nafchid tafchidu tafchedna|tafchidu yafchidu' },
+  { b:'hifil', tr:'lehafsid', he:'להפסיד', en:'to lose / to miss',
+    past:'hifsadti hifsadta hifsadt hifsid hifsida hifsadnu hifsadtem hifsadten hifsidu', present:'mafsid mafsida mafsidim mafsidot',
+    future:'afsid tafsid tafsidi yafsid tafsid nafsid tafsidu tafsedna|tafsidu yafsidu' },
+  { b:'hifil', tr:'leharviach', he:'להרוויח', en:'to earn',
+    past:'hirvachti hirvachta hirvacht hirviach hirvicha hirvachnu hirvachtem hirvachten hirvichu', present:'marviach marvicha marvichim marvichot',
+    future:'arviach tarviach tarvichi yarviach tarviach narviach tarvichu tarvachna|tarvichu yarvichu' },
+
+  // ── Nif'al ──
+  { b:'nifal', tr:'lehisha-er', he:'להישאר', en:'to stay',
+    past:'nisharti nisharta nishart nishar nishara nisharnu nishartem nisharten nisharu', present:'nishar nisheret nisharim nisharot',
+    future:'esha-er tisha-er tisha-ari yisha-er tisha-er nisha-er tisha-aru tisha-erna|tisha-aru yisha-aru' },
+  { b:'nifal', tr:'lehipagesh', he:'להיפגש', en:'to meet (each other)',
+    past:'nifgashti nifgashta nifgasht nifgash nifgesha nifgashnu nifgashtem nifgashten nifgeshu', present:'nifgash nifgeshet nifgashim nifgashot',
+    future:'epagesh tipagesh tipagshi yipagesh tipagesh nipagesh tipagshu tipageshna|tipagshu yipagshu' },
+  { b:'nifal', tr:'lehilachem', he:'להילחם', en:'to fight',
+    past:'nilchamti nilchamta nilchamt nilcham nilchema nilchamnu nilchamtem nilchamten nilchamu', present:'nilcham nilchemet nilchamim nilchamot',
+    future:'elachem tilachem tilachami yilachem tilachem nilachem tilachamu tilachemna|tilachamu yilachamu' },
+  { b:'nifal', tr:'lehiraga', he:'להירגע', en:'to calm down',
+    past:'nirga-ti nirga-ta nirga-at nirga nirge-a nirga-nu nirga-tem nirga-ten nirge-u', present:'nirga nirga-at nirga-im nirga-ot',
+    future:'eraga tiraga tirag-i yiraga tiraga niraga tirag-u tiraga-na|tirag-u yirag-u' },
+  { b:'nifal', tr:'lehikasher', he:'להיקשר', en:'to get attached',
+    past:'niksharti niksharta nikshart nikshar nikshera niksharnu nikshartem niksharten niksheru', present:'nikshar niksheret niksharim niksharot',
+    future:'ekasher tikasher tikashri yikasher tikasher nikasher tikashru tikasherna|tikashru yikashru' },
+  { b:'nifal', tr:'lehipaga', he:'להיפגע', en:'to get hurt',
+    past:'nifga-ti nifga-ta nifga-at nifga nifge-a nifga-nu nifga-tem nifga-ten nifge-u', present:'nifga nifga-at nifga-im nifga-ot',
+    future:'epaga tipaga tipag-i yipaga tipaga nipaga tipag-u tipaga-na|tipag-u yipag-u' },
+  { b:'nifal', tr:'lehikanes', he:'להיכנס', en:'to enter',
+    past:'nichnasti nichnasta nichnast nichnas nichnesa nichnasnu nichnastem nichnasten nichnesu', present:'nichnas nichneset nichnasim nichnasot',
+    future:'ekanes tikanes tikansi yikanes tikanes nikanes tikansu tikanesna|tikansu yikansu' },
+  { b:'nifal', tr:'lehilachets', he:'להילחץ', en:'to get stressed',
+    past:'nilchatsti nilchatsta nilchatst nilchats nilchatsa nilchatsnu nilchatstem nilchatsten nilchatsu', present:'nilchats nilchetset nilchatsim nilchatsot',
+    future:'elachets tilachets tilachatsi yilachets tilachets nilachets tilachatsu tilachetsna|tilachatsu yilachatsu' },
+  { b:'nifal', tr:'lehiratev', he:'להירטב', en:'to get wet',
+    past:'nirtavti nirtavta nirtavt nirtav nirteva nirtavnu nirtavtem nirtavten nirtevu', present:'nirtav nirtevet nirtavim nirtavot',
+    future:'eratev tiratev tiratvi yiratev tiratev niratev tiratvu tiratevna|tiratvu yiratvu' },
+  { b:'nifal', tr:'lehipatach', he:'להיפתח', en:'to open / be opened',
+    past:'niftachti niftachta niftacht niftach niftecha niftachnu niftachtem niftachten niftechu', present:'niftach niftachat niftachim niftachot',
+    future:'epatach tipatach tipatchi yipatach tipatach nipatach tipatchu tipatachna|tipatchu yipatchu' },
+  { b:'nifal', tr:'lehisager', he:'להיסגר', en:'to close / be closed',
+    past:'nisgarti nisgarta nisgart nisgar nisgera nisgarnu nisgartem nisgarten nisgeru', present:'nisgar nisgeret nisgarim nisgarot',
+    future:'esager tisager tisagri yisager tisager nisager tisagru tisagerna|tisagru yisagru' },
+  { b:'nifal', tr:'lehe-alem', he:'להיעלם', en:'to disappear',
+    past:'ne-elamti ne-elamta ne-elamt ne-elam ne-elma ne-elamnu ne-elamtem ne-elamten ne-elmu', present:'ne-elam ne-elemet ne-elamim ne-elamot',
+    future:'e-alem te-alem te-almi ye-alem te-alem ne-alem te-almu te-alemna|te-almu ye-almu' },
+  { b:'nifal', tr:'lehiradem', he:'להירדם', en:'to fall asleep',
+    past:'nirdamti nirdamta nirdamt nirdam nirdema nirdamnu nirdamtem nirdamten nirdemu', present:'nirdam nirdemet nirdamim nirdamot',
+    future:'eradem tiradem tiradmi yiradem tiradem niradem tiradmu tirademna|tiradmu yiradmu' },
+  { b:'nifal', tr:'lehizacher', he:'להיזכר', en:'to remember / recall',
+    past:'nizkarti nizkarta nizkart nizkar nizkera nizkarnu nizkartem nizkarten nizkeru', present:'nizkar nizkeret nizkarim nizkarot',
+    future:'ezacher tizacher tizachri yizacher tizacher nizacher tizachru tizacherna|tizachru yizachru' },
+  { b:'nifal', tr:'lehizaher', he:'להיזהר', en:'to be careful',
+    past:'nizharti nizharta nizhart nizhar nizhara nizharnu nizhartem nizharten nizharu', present:'nizhar nizheret nizharim nizharot',
+    future:'ezaher tizaher tizahari yizaher tizaher nizaher tizaharu tizaherna|tizaharu yizaharu' },
+  { b:'nifal', tr:'lehigamer', he:'להיגמר', en:'to end / run out',
+    past:'nigmarti nigmarta nigmart nigmar nigmera nigmarnu nigmartem nigmarten nigmeru', present:'nigmar nigmeret nigmarim nigmarot',
+    future:'egamer tigamer tigamri yigamer tigamer nigamer tigamru tigamerna|tigamru yigamru' },
+
+  // ── Hitpa'el ──
+  { b:'hitpael', tr:'lehitchaber', he:'להתחבר', en:'to connect',
+    past:'hitchabarti hitchabarta hitchabart hitchaber hitchabra hitchabarnu hitchabartem hitchabarten hitchabru', present:'mitchaber mitchaberet mitchabrim mitchabrot',
+    future:'etchaber titchaber titchabri yitchaber titchaber nitchaber titchabru titchaberna|titchabru yitchabru' },
+  { b:'hitpael', tr:'lehitchashev', he:'להתחשב', en:'to consider',
+    past:'hitchashavti hitchashavta hitchashavt hitchashev hitchashva hitchashavnu hitchashavtem hitchashavten hitchashvu', present:'mitchashev mitchashevet mitchashvim mitchashvot',
+    future:'etchashev titchashev titchashvi yitchashev titchashev nitchashev titchashvu titchashevna|titchashvu yitchashvu' },
+  { b:'hitpael', tr:'lehit-alem', he:'להתעלם', en:'to ignore',
+    past:'hit-alamti hit-alamta hit-alamt hit-alem hit-alma hit-alamnu hit-alamtem hit-alamten hit-almu', present:'mit-alem mit-alemet mit-almim mit-almot',
+    future:'et-alem tit-alem tit-almi yit-alem tit-alem nit-alem tit-almu tit-alemna|tit-almu yit-almu' },
+  { b:'hitpael', tr:'lehit-ahev', he:'להתאהב', en:'to fall in love',
+    past:'hit-ahavti hit-ahavta hit-ahavt hit-ahev hit-ahava hit-ahavnu hit-ahavtem hit-ahavten hit-ahavu', present:'mit-ahev mit-ahevet mit-ahavim mit-ahavot',
+    future:'et-ahev tit-ahev tit-ahavi yit-ahev tit-ahev nit-ahev tit-ahavu tit-ahevna|tit-ahavu yit-ahavu' },
+  { b:'hitpael', tr:'lehishtaper', he:'להשתפר', en:'to improve (oneself)',
+    past:'hishtaparti hishtaparta hishtapart hishtaper hishtapra hishtaparnu hishtapartem hishtaparten hishtapru', present:'mishtaper mishtaperet mishtaprim mishtaprot',
+    future:'eshtaper tishtaper tishtapri yishtaper tishtaper nishtaper tishtapru tishtaperna|tishtapru yishtapru' },
+  { b:'hitpael', tr:'lehit-orer', he:'להתעורר', en:'to wake up',
+    past:'hit-orarti hit-orarta hit-orart hit-orer hit-orera hit-orarnu hit-orartem hit-orarten hit-oreru', present:'mit-orer mit-oreret mit-orerim mit-orerot',
+    future:'et-orer tit-orer tit-oreri yit-orer tit-orer nit-orer tit-oreru tit-orerna|tit-oreru yit-oreru' },
+  { b:'hitpael', tr:'lehit-amen', he:'להתאמן', en:'to practice / train',
+    past:'hit-amanti hit-amanta hit-amant hit-amen hit-amna hit-amanu hit-amantem hit-amanten hit-amnu', present:'mit-amen mit-amenet mit-amnim mit-amnot',
+    future:'et-amen tit-amen tit-amni yit-amen tit-amen nit-amen tit-amnu tit-amenna|tit-amnu yit-amnu' },
+];
+
+// ═══════════════════════════════════════════════════════════════
 // TRANSLATE DATA
 // ═══════════════════════════════════════════════════════════════
 const PT_TRANSLATE_SENTENCES = [
@@ -3712,6 +4157,329 @@ const HE_TRANSLATE_SENTENCES = [
   { sentence: 'מה השעה?',                        en: 'What time is it?' },
 ];
 
+// ── English → Hebrew sentences from class homework ─────────────
+// Answer patterns: (x) = optional, {a|b} = alternatives. All expansions are accepted.
+// `tr` = transliteration patterns, `he` = Hebrew-script patterns (no niqqud).
+const HE_LESSON_TOPICS = [
+  { id: 'basics',   label: 'Basics & adjectives' },
+  { id: 'prep',     label: 'Prepositions & possessives' },
+  { id: 'past',     label: 'Past tense' },
+  { id: 'numbers',  label: 'Numbers' },
+  { id: 'fut_paal', label: "Future · Pa'al" },
+  { id: 'fut_piel', label: "Future · Pi'el" },
+  { id: 'passive',  label: "Passive future · Pu'al" },
+  { id: 'hif_nif',  label: "Hif'il & Nif'al" },
+];
+
+const HE_LESSON_SENTENCES = [
+  // Basics & adjectives
+  { topic: 'basics', en: 'How was your day?',
+    tr: ['eich haya ha-yom {shelach|shelcha}'], he: ['איך היה היום שלך'] },
+  { topic: 'basics', en: 'My day was good and nice.',
+    tr: ['ha-yom sheli haya tov ve-nechmad'], he: ['היום שלי היה טוב ונחמד'] },
+  { topic: 'basics', en: 'There is no rain today.',
+    tr: ['ein geshem ha-yom', 'ha-yom ein geshem'], he: ['אין גשם היום', 'היום אין גשם'] },
+  { topic: 'basics', en: 'It is hot in the day and cold at night.',
+    tr: ['cham ba-yom ve-kar ba-layla'], he: ['חם ביום וקר בלילה'] },
+  { topic: 'basics', en: 'The old man sits in a quiet place.',
+    tr: ['ha-zaken yoshev be-makom shaket'], he: ['הזקן יושב במקום שקט'] },
+  { topic: 'basics', en: 'My cat is small, and my dog is big.',
+    tr: ['ha-chatula sheli (hi) ktana ve-ha-kelev sheli (hu) gadol', 'ha-chatul sheli (hu) katan ve-ha-kelev sheli (hu) gadol'],
+    he: ['החתולה שלי (היא )קטנה והכלב שלי (הוא )גדול', 'החתול שלי (הוא )קטן והכלב שלי (הוא )גדול'] },
+  { topic: 'basics', en: 'My sister is very beautiful.',
+    tr: ['achoti yafa meod'], he: ['אחותי יפה מאוד'] },
+  { topic: 'basics', en: 'I am learning Hebrew.',
+    tr: ['ani {lomedet|lomed} ivrit'], he: ['אני {לומדת|לומד} עברית'] },
+  { topic: 'basics', en: 'I love my mother.',
+    tr: ['ani {ohevet|ohev} et {ima sheli|imi}'], he: ['אני {אוהבת|אוהב} את {אמא שלי|אמי}'] },
+  { topic: 'basics', en: 'Bravo, your brother is very smart.',
+    tr: ['kol ha-kavod, {achicha|ha-ach shelcha|ha-ach shelach|achich} chacham meod'],
+    he: ['כל הכבוד, {אחיך|האח שלך} חכם מאוד'] },
+
+  // Prepositions & possessives
+  { topic: 'prep', en: 'My book is on my table.',
+    tr: ['{sifri|ha-sefer sheli} al {shulchani|ha-shulchan sheli}'], he: ['{ספרי|הספר שלי} על {שולחני|השולחן שלי}'] },
+  { topic: 'prep', en: 'His dog is in his bed.',
+    tr: ['{kalbo|ha-kelev shelo} {ba-mita shelo|be-mitato}'], he: ['{כלבו|הכלב שלו} {במיטה שלו|במיטתו}'] },
+  { topic: 'prep', en: 'Your help is important to me.',
+    tr: ['{ezratcha|ezratech|ha-ezra shelcha|ha-ezra shelach} chashuva li'], he: ['{עזרתך|העזרה שלך} חשובה לי'] },
+  { topic: 'prep', en: 'She sees me and I see her.',
+    tr: ['hi ro-a oti ve-ani {ro-a|ro-e} ota'], he: ['היא רואה אותי ואני רואה אותה'] },
+  { topic: 'prep', en: 'We help them with their work.',
+    tr: ['(anachnu) {ozrim|ozrot} lahem {ba-avoda shelahem|be-avodatam}'], he: ['(אנחנו ){עוזרים|עוזרות} להם {בעבודה שלהם|בעבודתם}'] },
+  { topic: 'prep', en: 'The cat is near me, and the dog is behind me.',
+    tr: ['ha-{chatul|chatula} leyadi ve-ha-kelev {meachorai|achorai}'], he: ['{החתול|החתולה} לידי והכלב {מאחוריי|מאחורי}'] },
+  { topic: 'prep', en: 'Come with me.',
+    tr: ['{bo|boi} iti'], he: ['{בוא|בואי} איתי'] },
+  { topic: 'prep', en: 'Her book is at her house.',
+    tr: ['{sifra|ha-sefer shela} {ba-bait shela|be-veita|etsla}'], he: ['{ספרה|הספר שלה} {בבית שלה|בביתה|אצלה}'] },
+
+  // Past tense (Pa'al, Pi'el, Pu'al, Hif'il, Nif'al)
+  { topic: 'past', en: 'My sister broke my new glass.',
+    tr: ['achoti shavra et ha-kos ha-chadasha sheli'], he: ['אחותי שברה את הכוס החדשה שלי'] },
+  { topic: 'past', en: 'Last week, she sold her red shirt.',
+    tr: ['{ba-shavua she-avar|shavua she-avar} hi machra et ha-chultza ha-aduma shela'], he: ['{בשבוע שעבר|שבוע שעבר} היא מכרה את החולצה האדומה שלה'] },
+  { topic: 'past', en: 'I was at work, so I did not hear the phone.',
+    tr: ['(ani) hayiti ba-avoda, az lo shamati et ha-telefon'], he: ['(אני )הייתי בעבודה, אז לא שמעתי את הטלפון'] },
+  { topic: 'past', en: 'We saw a spider on the road, but we kept walking.',
+    tr: ['(anachnu) rainu akavish ba-kvish, aval himshachnu lalechet'], he: ['(אנחנו )ראינו עכביש בכביש, אבל המשכנו ללכת'] },
+  { topic: 'past', en: 'She heard me, saw me, and came to sit with me.',
+    tr: ['hi shama oti, raata oti, {u-va-a|ve-ba-a|u-ba-a} lashevet iti'], he: ['היא שמעה אותי, ראתה אותי ובאה לשבת איתי'] },
+  { topic: 'past', en: 'I wanted to see you yesterday, but I was at work.',
+    tr: ['(ani) ratsiti lirot {otcha|otach} etmol, aval hayiti ba-avoda'], he: ['(אני )רציתי לראות אותך אתמול, אבל הייתי בעבודה'] },
+  { topic: 'past', en: 'Yesterday I cooked food. Today I am very tired.',
+    tr: ['etmol (ani) bishalti ochel. ha-yom ani {ayefa|ayef} meod'], he: ['אתמול (אני )בישלתי אוכל. היום אני {עייפה|עייף} מאוד'] },
+  { topic: 'past', en: 'Last week, I organized my bag for the vacation.',
+    tr: ['{ba-shavua she-avar|shavua she-avar} (ani) sidarti et ha-tik sheli la-chufsha'], he: ['{בשבוע שעבר|שבוע שעבר} (אני )סידרתי את התיק שלי לחופשה'] },
+  { topic: 'past', en: 'He lied before, but now he tells the truth.',
+    tr: ['hu shiker {kodem|lifnei ken}, aval achshav hu {omer|mesaper} et ha-emet'], he: ['הוא שיקר {קודם|לפני כן}, אבל עכשיו הוא {אומר|מספר} את האמת'] },
+  { topic: 'past', en: 'She told me many stories about him.',
+    tr: ['hi sipra li harbe sipurim alav'], he: ['היא סיפרה לי הרבה סיפורים עליו'] },
+  { topic: 'past', en: 'I received a gift from you.',
+    tr: ['(ani) kibalti matana {mimcha|mimech}'], he: ['(אני )קיבלתי מתנה ממך'] },
+  { topic: 'past', en: 'The story was told to me.',
+    tr: ['ha-sipur supar li'], he: ['הסיפור סופר לי'] },
+  { topic: 'past', en: 'We were released from class early today.',
+    tr: ['(anachnu) shuchrarnu {me-ha-kita|mi-ha-kita|me-ha-shiur|mi-ha-shiur} mukdam ha-yom'], he: ['(אנחנו )שוחררנו {מהכיתה|מהשיעור} מוקדם היום'] },
+  { topic: 'past', en: 'The room is very organized, but the food is too cooked.',
+    tr: ['ha-cheder mesudar meod, aval ha-ochel mevushal {midai|yoter midai}'], he: ['החדר מסודר מאוד, אבל האוכל מבושל {מדי|יותר מדי}'] },
+  { topic: 'past', en: 'We listened to the story and completed everything.',
+    tr: ['(anachnu) hikshavnu la-sipur ve-hishlamnu et ha-kol'], he: ['(אנחנו )הקשבנו לסיפור והשלמנו את הכל'] },
+  { topic: 'past', en: 'She fulfilled her dream after many years.',
+    tr: ['hi hig-shima et {ha-chalom shela|chaloma} {acharei|achrei} harbe shanim'], he: ['היא הגשימה את {החלום שלה|חלומה} אחרי הרבה שנים'] },
+  { topic: 'past', en: 'I activated it yesterday.',
+    tr: ['(ani) hifalti oto etmol'], he: ['(אני )הפעלתי אותו אתמול'] },
+  { topic: 'past', en: 'Last weekend, I woke up late.',
+    tr: ['{be-sof ha-shavua she-avar|be-sof shavua she-avar|ba-sof shavua she-avar} hitorarti meuchar'], he: ['{בסוף השבוע שעבר|בסוף שבוע שעבר} התעוררתי מאוחר'] },
+  { topic: 'past', en: 'I stayed in bed for about half an hour.',
+    tr: ['(ani) nisharti ba-mita be-erech chatsi sha-a'], he: ['(אני )נשארתי במיטה בערך חצי שעה'] },
+  { topic: 'past', en: 'We decided to meet in the middle of the main street.',
+    tr: ['(anachnu) {hechlatnu|hichlatnu} lehipagesh be-emtsa ha-rechov ha-rashi'], he: ['(אנחנו )החלטנו להיפגש באמצע הרחוב הראשי'] },
+
+  // Numbers
+  { topic: 'numbers', en: 'We saw three dogs and four cats.',
+    tr: ['(anachnu) rainu shlosha klavim {ve-arba-a|ve-arba} chatulim'], he: ['(אנחנו )ראינו שלושה כלבים וארבעה חתולים'] },
+  { topic: 'numbers', en: 'We waited for fifteen minutes.',
+    tr: ['(anachnu) chikinu chamesh esre dakot'], he: ['(אנחנו )חיכינו חמש עשרה דקות'] },
+  { topic: 'numbers', en: 'We bought four apples and two bottles of water.',
+    tr: ['(anachnu) kaninu arba-a tapuchim {u-shnei|ve-shnei} bakbukei mayim'], he: ['(אנחנו )קנינו ארבעה תפוחים ושני בקבוקי מים'] },
+  { topic: 'numbers', en: 'There are seven days in a week.',
+    tr: ['yesh shiv-a yamim ba-shavua'], he: ['יש שבעה ימים בשבוע'] },
+  { topic: 'numbers', en: 'The shop was about twenty minutes from my house.',
+    tr: ['ha-chanut hayta (be-erech) esrim dakot {mi-beiti|me-ha-bait sheli|mi-ha-bait sheli}'], he: ['החנות הייתה (בערך )עשרים דקות {מביתי|מהבית שלי}'] },
+  { topic: 'numbers', en: 'There are 365 days in a year.',
+    tr: ['yesh shlosh meot shishim ve-chamisha yamim ba-shana', 'yesh shlosh meot ve-shishim ve-chamisha yamim ba-shana'],
+    he: ['יש שלוש מאות שישים וחמישה ימים בשנה', 'יש שלוש מאות ושישים וחמישה ימים בשנה'] },
+
+  // Future · Pa'al
+  { topic: 'fut_paal', en: 'I will write a letter tomorrow.',
+    tr: ['(ani) echtov michtav machar'], he: ['(אני )אכתוב מכתב מחר'] },
+  { topic: 'fut_paal', en: 'He will sell the car.',
+    tr: ['hu yimkor et ha-mechonit'], he: ['הוא ימכור את המכונית'] },
+  { topic: 'fut_paal', en: 'We will solve the problem.',
+    tr: ['(anachnu) niftor et ha-be-aya'], he: ['(אנחנו )נפתור את הבעיה'] },
+  { topic: 'fut_paal', en: 'They will break the glass.',
+    tr: ['hem yishberu et ha-kos'], he: ['הם ישברו את הכוס'] },
+  { topic: 'fut_paal', en: 'We will keep the food in the fridge.',
+    tr: ['(anachnu) nishmor et ha-ochel ba-mekarer'], he: ['(אנחנו )נשמור את האוכל במקרר'] },
+  { topic: 'fut_paal', en: 'I will help my friend with his problem tomorrow.',
+    tr: ['(ani) e-ezor {la-chaver sheli|le-chaveri} {ba-be-aya shelo|im ha-be-aya shelo} machar'], he: ['(אני )אעזור {לחבר שלי|לחברי} {בבעיה שלו|עם הבעיה שלו} מחר'] },
+  { topic: 'fut_paal', en: 'We will pack our clothes before the trip.',
+    tr: ['(anachnu) na-aroz et ha-bgadim shelanu lifnei ha-tiyul'], he: ['(אנחנו )נארוז את הבגדים שלנו לפני הטיול'] },
+  { topic: 'fut_paal', en: 'She will think about this tradition before she decides.',
+    tr: ['hi tachshov al ha-masoret ha-zot lifnei she-hi tachlit'], he: ['היא תחשוב על המסורת הזאת לפני שהיא תחליט'] },
+  { topic: 'fut_paal', en: 'They will stand outside and wait for us.',
+    tr: ['hem ya-amdu ba-chuts ve-yechaku lanu'], he: ['הם יעמדו בחוץ ויחכו לנו'] },
+  { topic: 'fut_paal', en: "I will tie my shoes quickly because I don't want to miss the last train.",
+    tr: ['(ani) ekshor et ha-na-alayim sheli maher {ki|biglal she-}ani lo {rotsa|rotse} lehafsid (et) ha-rakevet ha-achrona'],
+    he: ['(אני )אקשור את הנעליים שלי מהר {כי |בגלל ש}אני לא רוצה להפסיד (את )הרכבת האחרונה'] },
+
+  // Future · Pi'el
+  { topic: 'fut_piel', en: 'I will receive an important email from my university tomorrow.',
+    tr: ['(ani) akabel {email|imeil|meil|mail} chashuv {me-ha-universita sheli|mi-ha-universita sheli} machar'], he: ['(אני )אקבל {אימייל|מייל} חשוב מהאוניברסיטה שלי מחר'] },
+  { topic: 'fut_piel', en: 'If he gets the new job, he will manage a small team.',
+    tr: ['im hu yekabel et ha-avoda ha-chadasha, hu yenahel tsevet katan'], he: ['אם הוא יקבל את העבודה החדשה, הוא ינהל צוות קטן'] },
+  { topic: 'fut_piel', en: 'I will tell you everything when we meet tomorrow.',
+    tr: ['(ani) asaper {lecha|lach} (et) ha-kol kshe-nipagesh machar'], he: ['(אני )אספר לך (את )הכל כשניפגש מחר'] },
+  { topic: 'fut_piel', en: "He will translate the message for us because we don't understand German.",
+    tr: ['hu yetargem et ha-hoda-a {bishvilenu|lanu} {ki|biglal she-}anachnu lo mevinim germanit'],
+    he: ['הוא יתרגם את ההודעה {בשבילנו|לנו} {כי |בגלל ש}אנחנו לא מבינים גרמנית'] },
+  { topic: 'fut_piel', en: 'Tomorrow I will visit my young friend, and we will plan a trip to the desert.',
+    tr: ['machar (ani) evaker et {chaveri|ha-chaver sheli} ha-tsa-ir, ve-netachnen tiyul la-midbar'],
+    he: ['מחר (אני )אבקר את {חברי|החבר שלי} הצעיר, ונתכנן טיול למדבר'] },
+  { topic: 'fut_piel', en: 'She will improve her Hebrew before the meeting next week.',
+    tr: ['hi teshaper et ha-ivrit shela lifnei ha-pgisha {ba-shavua ha-ba|shel ha-shavua ha-ba}'], he: ['היא תשפר את העברית שלה לפני הפגישה {בשבוע הבא|של השבוע הבא}'] },
+  { topic: 'fut_piel', en: 'You will have to hurry up if you want to catch the last train home.',
+    tr: ['{ata titstarech|at titstarchi} lemaher im {ata rotse|at rotsa} litfos et ha-rakevet ha-achrona {ha-bayta|la-bait}'],
+    he: ['{אתה תצטרך|את תצטרכי} למהר אם {אתה רוצה|את רוצה} לתפוס את הרכבת האחרונה {הביתה|לבית}'] },
+
+  // Passive future · Pu'al
+  { topic: 'passive', en: 'The story will be told tomorrow.',
+    tr: ['ha-sipur yesupar machar'], he: ['הסיפור יסופר מחר'] },
+  { topic: 'passive', en: 'The room will be organized before the party.',
+    tr: ['ha-cheder yesudar lifnei ha-mesiba'], he: ['החדר יסודר לפני המסיבה'] },
+  { topic: 'passive', en: 'The truth will be told to you next week.',
+    tr: ['ha-emet tesupar {lecha|lach} ba-shavua ha-ba'], he: ['האמת תסופר לך בשבוע הבא'] },
+  { topic: 'passive', en: 'Dinner will be cooked by my mother.',
+    tr: ['{aruchat ha-erev|aruchat erev} tevushal al yedei {ima sheli|imi}'], he: ['{ארוחת הערב|ארוחת ערב} תבושל על ידי {אמא שלי|אמי}'] },
+  { topic: 'passive', en: 'The money will be paid next month.',
+    tr: ['ha-kesef yeshulam ba-chodesh ha-ba'], he: ['הכסף ישולם בחודש הבא'] },
+  { topic: 'passive', en: 'The work will be finished before Friday.',
+    tr: ['ha-avoda {tesuyam|tistayem} lifnei yom shishi'], he: ['העבודה {תסוים|תסתיים} לפני יום שישי'] },
+  { topic: 'passive', en: 'Everything will be organized before the trip.',
+    tr: ['ha-kol yesudar lifnei ha-tiyul'], he: ['הכל יסודר לפני הטיול'] },
+  { topic: 'passive', en: 'The children will be told a new story.',
+    tr: ['la-yeladim yesupar sipur chadash'], he: ['לילדים יסופר סיפור חדש'] },
+
+  // Hif'il & Nif'al
+  { topic: 'hif_nif', en: "She will get stressed out if she doesn't stop working.",
+    tr: ['hi tilachets im hi lo tafsik la-avod'], he: ['היא תילחץ אם היא לא תפסיק לעבוד'] },
+  { topic: 'hif_nif', en: 'The flowers will get crushed if you put a heavy box on them.',
+    tr: ['ha-prachim yimachtsu im {ata tasim|at tasimi} {aleihem|alehem} kufsa kveda'], he: ['הפרחים יימחצו אם {אתה תשים|את תשימי} עליהם קופסה כבדה'] },
+  { topic: 'hif_nif', en: 'We will get wet if we go out now because it is raining very hard.',
+    tr: ['(anachnu) niratev im netse achshav {ki|biglal she-}{yored|yesh} geshem chazak meod'],
+    he: ['(אנחנו )נירטב אם נצא עכשיו {כי |בגלל ש}{יורד|יש} גשם חזק מאוד'] },
+  { topic: 'hif_nif', en: 'My Hebrew will improve if I practice every day.',
+    tr: ['ha-ivrit sheli tishtaper im (ani) etamen kol yom'], he: ['העברית שלי תשתפר אם (אני )אתאמן כל יום'] },
+  { topic: 'hif_nif', en: 'The manager invited me to a meeting because he wants to change my working hours next month.',
+    tr: ['ha-menahel hizmin oti li-fgisha {ki|biglal she-}hu rotse leshanot et {sha-ot|sh-ot} ha-avoda sheli ba-chodesh ha-ba'],
+    he: ['המנהל הזמין אותי לפגישה {כי |בגלל ש}הוא רוצה לשנות את שעות העבודה שלי בחודש הבא'] },
+  { topic: 'hif_nif', en: 'Every time we go out together, you disappear!',
+    tr: ['kol pa-am she-anachnu yotsim {yachad|be-yachad}, {ata ne-elam|at ne-elemet}'], he: ['כל פעם שאנחנו יוצאים {יחד|ביחד}, {אתה נעלם|את נעלמת}'] },
+  { topic: 'hif_nif', en: "My little sister is afraid of dogs, so please don't scare her.",
+    tr: ['achoti ha-ktana {mefachedet|pochedet} mi-klavim, az bevakasha {al|lo} {tafchidu|tafchid|tafchidi} ota'],
+    he: ['אחותי הקטנה {מפחדת|פוחדת} מכלבים, אז בבקשה {אל|לא} {תפחידו|תפחיד|תפחידי} אותה'] },
+  { topic: 'hif_nif', en: "I'm sure you will remember her when you see her again next week.",
+    tr: ['ani {betucha|batuach} she-tizkor ota kshe-tir-e ota shuv ba-shavua ha-ba', 'ani {betucha|batuach} she-tizkeri ota kshe-tir-i ota shuv ba-shavua ha-ba'],
+    he: ['אני {בטוחה|בטוח} שתזכור אותה כשתראה אותה שוב בשבוע הבא', 'אני {בטוחה|בטוח} שתזכרי אותה כשתראי אותה שוב בשבוע הבא'] },
+  { topic: 'hif_nif', en: 'I fell asleep during the train ride and almost missed my station.',
+    tr: ['(ani) nirdamti {bi-zman|be-mahalach} ha-nesi-a ba-rakevet ve-kim-at {hifsadti|pisfasti} et ha-tachana sheli'],
+    he: ['(אני )נרדמתי {בזמן|במהלך} הנסיעה ברכבת וכמעט {הפסדתי|פספסתי} את התחנה שלי'] },
+  { topic: 'hif_nif', en: 'The two friends stopped talking after their argument, but soon they will meet again.',
+    tr: ['shnei ha-chaverim hifsiku ledaber {acharei|achrei} ha-vikuach shelahem, aval bekarov (hem) yipagshu shuv'],
+    he: ['שני החברים הפסיקו לדבר אחרי הוויכוח שלהם, אבל בקרוב (הם )ייפגשו שוב'] },
+  { topic: 'hif_nif', en: "I put the important papers in a different place so they won't disappear again.",
+    tr: ["(ani) samti et {ha-niyarot ha-chashuvim|ha-mismachim ha-chashuvim} be-makom acher kdei she-(hem) lo {ye-almu|yi-almu} shuv"],
+    he: ['(אני )שמתי את {הניירות החשובים|המסמכים החשובים} במקום אחר כדי ש(הם )לא ייעלמו שוב'] },
+];
+
+// ── Answer-pattern expansion & lenient Hebrew answer checking ──
+function expandAnswerPattern(pattern, limit = 400) {
+  const m = pattern.match(/\(([^()]*)\)|\{([^{}]*)\}/);
+  if (!m) return [pattern.replace(/\s+/g, ' ').trim()];
+  const before = pattern.slice(0, m.index), after = pattern.slice(m.index + m[0].length);
+  const options = m[1] !== undefined ? [m[1], ''] : m[2].split('|');
+  const out = [];
+  for (const opt of options) {
+    for (const v of expandAnswerPattern(before + opt + after, limit)) {
+      if (!out.includes(v)) out.push(v);
+      if (out.length >= limit) return out;
+    }
+  }
+  return out;
+}
+
+const HEBREW_CHAR_RE = /[֐-׿]/;
+
+// Collapse common transliteration spelling differences so they compare equal.
+// Spaces, hyphens and apostrophes are ignored: "ha-bait" = "ha bait" = "habait".
+function normTranslit(s) {
+  const pieces = s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .split(/[^a-z]+/)
+    .map(p => p.replace(/([aeiou])h$/, '$1').replace(/ay$/, 'ai'));   // todah = toda, achoray = achorai
+  return pieces.join('')
+    .replace(/kh/g, 'ch').replace(/x/g, 'ch').replace(/tz/g, 'ts').replace(/ck/g, 'k')
+    .replace(/q/g, 'k').replace(/w/g, 'v')
+    .replace(/oo|ou/g, 'u')
+    .replace(/ayi/g, 'ai').replace(/ey/g, 'ei').replace(/ei/g, 'e')
+    .replace(/iy(?=[aeiou])/g, 'i')
+    .replace(/(.)\1+/g, '$1');
+}
+// skeleton = true drops non-initial ו/י, because pointed text (with niqqud) is usually spelled without them.
+function normHebrew(s, skeleton = false) {
+  let words = stripNiqqud(s).split(/[\s־]+/).map(w => w.replace(/[^א-ת]/g, ''));
+  if (skeleton) words = words.map(w => w.charAt(0) + w.slice(1).replace(/[וי]/g, ''));
+  return words.join('').replace(/([יו])\1+/g, '$1');
+}
+// isHe: false = transliteration, true = Hebrew letters, 'skeleton' = Hebrew letters typed with niqqud
+function normAnswer(s, isHe) { return isHe ? normHebrew(s, isHe === 'skeleton') : normTranslit(s); }
+function answerTokens(s, isHe) {
+  return s.split(/[\s־]+/).map(w => ({ raw: w, n: normAnswer(w, isHe) })).filter(t => t.n);
+}
+// Join adjacent tokens when together they match one token on the other side ("mi klavim" ↔ "mi-klavim").
+function mergeTokensAgainst(toks, otherToks) {
+  const targets = new Set(otherToks.map(t => t.n));
+  const out = [];
+  for (let i = 0; i < toks.length; i++) {
+    let merged = null;
+    for (let k = Math.min(toks.length, i + 3); k > i + 1 && !merged; k--) {
+      const n = toks.slice(i, k).map(t => t.n).join('');
+      if (targets.has(n) && !targets.has(toks[i].n)) merged = { raw: toks.slice(i, k).map(t => t.raw).join(' '), n, span: k - i };
+    }
+    if (merged) { out.push(merged); i += merged.span - 1; } else out.push(toks[i]);
+  }
+  return out;
+}
+function levenshtein(a, b) {
+  const prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let diag = prev[0]; prev[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = prev[j];
+      prev[j] = a[i-1] === b[j-1] ? diag : 1 + Math.min(prev[j], prev[j-1], diag);
+      diag = tmp;
+    }
+  }
+  return prev[b.length];
+}
+// Marks which tokens of `a` and `b` belong to their longest common subsequence.
+function lcsMarks(a, b) {
+  const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--)
+      dp[i][j] = a[i].n === b[j].n ? dp[i+1][j+1] + 1 : Math.max(dp[i+1][j], dp[i][j+1]);
+  const inA = new Array(a.length).fill(false), inB = new Array(b.length).fill(false);
+  let i = 0, j = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i].n === b[j].n) { inA[i] = inB[j] = true; i++; j++; }
+    else if (dp[i+1][j] >= dp[i][j+1]) i++;
+    else j++;
+  }
+  return { inA, inB };
+}
+
+// Returns { correct, almost, isHe, userHtml, expectedHtml, heDisplay, trDisplay }.
+function checkHebrewTranslation(item, input) {
+  const hasHebrew = HEBREW_CHAR_RE.test(input);
+  const isHe = hasHebrew && /[ְ-ׇ]/.test(input) ? 'skeleton' : hasHebrew;
+  const variants = (isHe ? item.he : item.tr).flatMap(p => expandAnswerPattern(p));
+  let userToks = answerTokens(input, isHe);
+  const userJoined = normAnswer(input, isHe);
+
+  let best = variants[0], bestDist = Infinity;
+  for (const v of variants) {
+    const d = levenshtein(userJoined, normAnswer(v, isHe));
+    if (d < bestDist) { bestDist = d; best = v; }
+    if (d === 0) break;
+  }
+  const correct = bestDist === 0;
+  let expToks = answerTokens(best, isHe);
+  userToks = mergeTokensAgainst(userToks, expToks);
+  expToks = mergeTokensAgainst(expToks, userToks);
+  const { inA, inB } = lcsMarks(userToks, expToks);
+  const userHtml = userToks.map((t, i) => inA[i] ? escH(t.raw) : `<span class="trans-word-bad">${escH(t.raw)}</span>`).join(' ');
+  const expectedHtml = expToks.map((t, i) => inB[i] ? escH(t.raw) : `<span class="trans-word-fix">${escH(t.raw)}</span>`).join(' ');
+  return {
+    correct,
+    almost: !correct && bestDist <= 2,
+    isHe,
+    userHtml,
+    expectedHtml,
+    heDisplay: expandAnswerPattern(item.he[0])[0],
+    trDisplay: expandAnswerPattern(item.tr[0])[0],
+  };
+}
+
 // ═══════════════════════════════════════════════════════════════
 // CONJUGATION SCREEN
 // ═══════════════════════════════════════════════════════════════
@@ -3722,20 +4490,48 @@ let conjPracticeAnswered = false;
 let conjPracticeStats = { correct: 0, wrong: 0 };
 
 function openConjugation() {
-  conjCurrentTense = 'present';
-  conjMode = 'table';
   conjPracticeStats = { correct: 0, wrong: 0 };
-  const langLabel = state.currentLang === 'pt' ? '🇵🇹 Portuguese' : '🇮🇱 Hebrew';
+  const isHe = state.currentLang === 'he';
+  const langLabel = isHe ? '🇮🇱 Hebrew' : '🇵🇹 Portuguese';
   document.getElementById('conjTitle').textContent = `📝 ${langLabel} Conjugation`;
-  document.getElementById('conjTenseTabs').style.display = '';
-  document.getElementById('conjTableWrap').style.display = '';
-  document.getElementById('conjPracticeArea').style.display = 'none';
-  document.getElementById('conjPracticeToggle').textContent = '🎯 Practice';
   showScreen('conjugationScreen');
-  renderConjugation();
+
+  const search = document.getElementById('conjVerbInput');
+  search.value = isHe ? conjGrid.filter : '';
+  search.oninput = isHe ? searchConjVerb : null;
+  search.onkeydown = isHe ? (e => { if (e.key === 'Enter') startConjGridRandom(); }) : null;
+
+  if (isHe) {
+    setConjView('gridSetup');
+    renderConjGridSetup();
+  } else {
+    conjCurrentTense = 'present';
+    setConjView('table');
+    renderConjugation();
+  }
+}
+
+// view: 'table' | 'practice' | 'gridSetup' | 'grid'
+function setConjView(view) {
+  conjMode = view;
+  const show = (id, on, display = '') => { document.getElementById(id).style.display = on ? display : 'none'; };
+  show('conjTenseTabs',     view === 'table');
+  show('conjTableWrap',     view === 'table');
+  show('conjPracticeArea',  view === 'practice', 'flex');
+  show('conjGridArea',      view === 'gridSetup' || view === 'grid', 'flex');
+  show('conjSearchRow',     view === 'gridSetup');
+  show('conjSearchStatus',  view === 'gridSetup');
+  const isHe = state.currentLang === 'he';
+  document.getElementById('conjPracticeToggle').textContent =
+    view === 'practice' ? (isHe ? '🧩 Grid' : '📊 Table') : (isHe ? '🎯 Quick drill' : '🎯 Practice');
 }
 
 function exitConjugation() {
+  if (state.currentLang === 'he' && conjMode === 'grid') {
+    setConjView('gridSetup');
+    renderConjGridSetup();
+    return;
+  }
   openVocab();
 }
 
@@ -3791,16 +4587,16 @@ function renderConjugation() {
 // CONJUGATION PRACTICE (type the conjugated form / romanization)
 // ═══════════════════════════════════════════════════════════════
 function toggleConjPractice() {
-  conjMode = conjMode === 'table' ? 'practice' : 'table';
-  document.getElementById('conjTenseTabs').style.display = conjMode === 'table' ? '' : 'none';
-  document.getElementById('conjTableWrap').style.display = conjMode === 'table' ? '' : 'none';
-  document.getElementById('conjPracticeArea').style.display = conjMode === 'practice' ? 'flex' : 'none';
-  document.getElementById('conjPracticeToggle').textContent = conjMode === 'practice' ? '📊 Table' : '🎯 Practice';
+  const isHe = state.currentLang === 'he';
   if (conjMode === 'practice') {
-    conjPracticeStats = { correct: 0, wrong: 0 };
-    conjPracticeQuestion = pickConjPracticeQuestion();
-    renderConjPractice();
+    if (isHe) { setConjView('gridSetup'); renderConjGridSetup(); }
+    else { setConjView('table'); renderConjugation(); }
+    return;
   }
+  setConjView('practice');
+  conjPracticeStats = { correct: 0, wrong: 0 };
+  conjPracticeQuestion = pickConjPracticeQuestion();
+  renderConjPractice();
 }
 
 function pickConjPracticeQuestion() {
@@ -3917,31 +4713,856 @@ function conjPracticeNext() {
 }
 
 // ═══════════════════════════════════════════════════════════════
+// HEBREW CONJUGATION GRID (fill in every pronoun for one verb + tense)
+// ═══════════════════════════════════════════════════════════════
+const CONJ_GRID_STORAGE_KEY = 'heConjGrid_v1';
+let conjGrid = {
+  tense: 'future', binyan: 'all', hints: false, filter: '',
+  verb: null, given: new Set(), checked: false, correctIdx: [],
+};
+
+function loadConjGridBest() {
+  try { return JSON.parse(localStorage.getItem(CONJ_GRID_STORAGE_KEY)) || {}; } catch { return {}; }
+}
+function saveConjGridBest(verb, tense, pct) {
+  const best = loadConjGridBest();
+  const key = `${verb.tr}_${tense}`;
+  if (!(key in best) || pct > best[key]) {
+    best[key] = pct;
+    try { localStorage.setItem(CONJ_GRID_STORAGE_KEY, JSON.stringify(best)); } catch {}
+  }
+}
+
+function binyanLabel(id) { return (HE_BINYANIM.find(b => b.id === id) || {}).label || id; }
+function gridTenseLabel(id) { return (HE_GRID_TENSES.find(t => t.id === id) || {}).label || id; }
+
+function conjGridFilteredVerbs() {
+  const raw = conjGrid.filter.trim();
+  const fTr = normTranslit(raw), fEn = raw.toLowerCase(), fHe = stripNiqqud(raw);
+  return HE_GRID_VERBS
+    .map((v, idx) => ({ v, idx }))
+    .filter(({ v }) => v[conjGrid.tense])
+    .filter(({ v }) => conjGrid.binyan === 'all' || v.b === conjGrid.binyan)
+    .filter(({ v }) => !raw
+      || (fTr && normTranslit(v.tr).includes(fTr))
+      || v.en.toLowerCase().includes(fEn)
+      || (fHe && v.he.includes(fHe)));
+}
+
+function setConjGridOption(key, value) {
+  conjGrid[key] = value;
+  renderConjGridSetup();
+}
+
+function searchConjVerb() {
+  conjGrid.filter = document.getElementById('conjVerbInput').value;
+  renderConjGridSetup();
+}
+
+function renderConjGridSetup() {
+  const area = document.getElementById('conjGridArea');
+  const verbs = conjGridFilteredVerbs();
+  const best = loadConjGridBest();
+  const chip = (key, value, label) =>
+    `<button class="conj-tab${conjGrid[key] === value ? ' active' : ''}" onclick="setConjGridOption('${key}', ${JSON.stringify(value).replace(/"/g, '&quot;')})">${escH(label)}</button>`;
+
+  const status = document.getElementById('conjSearchStatus');
+  status.textContent = conjGrid.filter.trim() ? `${verbs.length} verb${verbs.length === 1 ? '' : 's'} found` : '';
+
+  const verbButtons = verbs.map(({ v, idx }) => {
+    const score = best[`${v.tr}_${conjGrid.tense}`];
+    const mark = score === undefined ? '' : score === 100 ? ' · ⭐' : ` · ${score}%`;
+    return `<button class="cg-verb-btn" onclick="startConjGrid(${idx})">
+        <span class="cg-v-tr">${escH(v.tr)}</span><span class="cg-v-he">${escH(v.he)}</span>
+        <span class="cg-v-en">${escH(v.en)}</span><span class="cg-v-meta">${escH(binyanLabel(v.b))}${mark}</span>
+      </button>`;
+  }).join('');
+
+  area.innerHTML = `
+    <div class="cg-wrap">
+      <div class="cg-section-label">Tense</div>
+      <div class="cg-chip-row">${HE_GRID_TENSES.map(t => chip('tense', t.id, t.label)).join('')}</div>
+      <div class="cg-section-label">Binyan</div>
+      <div class="cg-chip-row">${chip('binyan', 'all', 'All')}${HE_BINYANIM.map(b => chip('binyan', b.id, b.label)).join('')}</div>
+      <div class="cg-section-label">Mode</div>
+      <div class="cg-chip-row">${chip('hints', false, '✍️ Fill everything')}${chip('hints', true, '💡 Some forms given')}</div>
+      <button class="trans-topic-btn all" onclick="startConjGridRandom()" ${verbs.length ? '' : 'disabled'}>
+        <span>🎲 Random verb</span><span class="trans-topic-count">${verbs.length} verbs</span>
+      </button>
+      <div class="cg-verb-list">${verbButtons || '<div class="cg-empty">No verbs match. Try another binyan or search.</div>'}</div>
+    </div>`;
+}
+
+function startConjGrid(idx) {
+  const verb = HE_GRID_VERBS[idx];
+  const count = verb[conjGrid.tense].split(' ').length;
+  const given = new Set();
+  if (conjGrid.hints) {
+    const want = count <= 4 ? 1 : 3;
+    const order = [...Array(count).keys()].sort(() => Math.random() - 0.5);
+    order.slice(0, want).forEach(i => given.add(i));
+  }
+  Object.assign(conjGrid, { verb, given, checked: false, correctIdx: [], isRetry: false });
+  setConjView('grid');
+  renderConjGrid();
+}
+
+function startConjGridRandom() {
+  const verbs = conjGridFilteredVerbs();
+  if (!verbs.length) return;
+  const others = verbs.length > 1 && conjGrid.verb ? verbs.filter(({ v }) => v !== conjGrid.verb) : verbs;
+  startConjGrid(others[Math.floor(Math.random() * others.length)].idx);
+}
+
+function conjGridForms() { return conjGrid.verb[conjGrid.tense].split(' ').map(f => f.split('|')); }
+function conjGridInputs() { return [...document.querySelectorAll('#conjGridArea .cg-input')]; }
+
+function renderConjGrid() {
+  const v = conjGrid.verb;
+  const forms = conjGridForms();
+  const pronouns = HE_GRID_PRONOUNS[conjGrid.tense];
+  const area = document.getElementById('conjGridArea');
+
+  const rows = forms.map((alts, i) => {
+    const [tr, sub] = pronouns[i];
+    const isGiven = conjGrid.given.has(i);
+    return `<div class="cg-row">
+        <div class="cg-label">${escH(tr)}<small>${escH(sub)}</small></div>
+        <div id="cgCell_${i}">
+          <input class="cg-input${isGiven ? ' given' : ''}" data-idx="${i}" type="text"
+            ${isGiven ? `value="${escH(alts[0])}" readonly tabindex="-1"` : ''}
+            autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        </div>
+      </div>`;
+  }).join('');
+
+  area.innerHTML = `
+    <div class="cg-wrap">
+      <div class="cg-head">
+        <div class="cg-head-he">${escH(v.he)}</div>
+        <div class="cg-head-tr">${escH(v.tr)}</div>
+        <div class="cg-head-en">${escH(v.en)}</div>
+        <div class="trans-topic-tag">${escH(binyanLabel(v.b))} · ${escH(gridTenseLabel(conjGrid.tense).replace(/^\S+\s/, ''))}</div>
+      </div>
+      <div class="trans-input-hint">Type in transliteration · ch/kh, ts/tz and hyphens don't matter</div>
+      <div class="cg-rows">${rows}</div>
+      <div class="cg-score" id="cgScore"></div>
+      <div class="flash-btn-row" id="cgBtnRow">
+        <button class="flash-btn flash-btn-pass" onclick="conjGridReveal()">Show answers</button>
+        <button class="flash-btn flash-btn-submit" onclick="conjGridCheck()">Check</button>
+      </div>
+    </div>`;
+
+  const open = conjGridInputs().filter(inp => !inp.readOnly);
+  open.forEach((inp, k) => {
+    inp.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || conjGrid.checked) return;
+      e.preventDefault();
+      if (k + 1 < open.length) open[k + 1].focus();
+      else conjGridCheck();
+    });
+  });
+  area.scrollTop = 0;
+  open[0]?.focus();
+}
+
+function conjGridShowFix(i, alts) {
+  const cell = document.getElementById(`cgCell_${i}`);
+  const extra = alts.length > 1 ? ` (or ${alts.slice(1).join(' / ')})` : '';
+  cell.insertAdjacentHTML('beforeend', `<div class="cg-fix">✓ ${escH(alts[0])}${escH(extra)}</div>`);
+}
+
+function conjGridFinishButtons(hasWrong) {
+  document.getElementById('cgBtnRow').innerHTML = `
+    ${hasWrong ? '<button class="flash-btn flash-btn-pass" onclick="conjGridRetry()">↺ Retry mistakes</button>' : ''}
+    <button class="flash-btn flash-btn-next" id="cgNextBtn" onclick="startConjGridRandom()">Next verb →</button>`;
+  document.getElementById('cgNextBtn').focus();
+}
+
+function conjGridCheck() {
+  if (conjGrid.checked) return;
+  conjGrid.checked = true;
+  const forms = conjGridForms();
+  const correctIdx = [];
+  let asked = 0;
+
+  conjGridInputs().forEach(inp => {
+    const i = Number(inp.dataset.idx);
+    inp.disabled = true;
+    if (conjGrid.given.has(i)) return;
+    asked++;
+    const val = inp.value.trim();
+    const ok = val.length > 0 && forms[i].some(a => normTranslit(a) === normTranslit(val));
+    inp.classList.add(ok ? 'ok' : 'bad');
+    if (ok) correctIdx.push(i); else conjGridShowFix(i, forms[i]);
+  });
+
+  conjGrid.correctIdx = correctIdx;
+  const pct = Math.round((correctIdx.length / Math.max(asked, 1)) * 100);
+  if (!conjGrid.isRetry) saveConjGridBest(conjGrid.verb, conjGrid.tense, pct);   // only first attempts count
+  document.getElementById('cgScore').textContent =
+    pct === 100 ? `🏆 ${correctIdx.length} / ${asked} — perfect!` : `${correctIdx.length} / ${asked} correct`;
+  if (pct === 100) spawnConfetti(24);
+  conjGridFinishButtons(correctIdx.length < asked);
+}
+
+function conjGridReveal() {
+  if (conjGrid.checked) return;
+  conjGrid.checked = true;
+  conjGrid.correctIdx = [];
+  const forms = conjGridForms();
+  conjGridInputs().forEach(inp => {
+    const i = Number(inp.dataset.idx);
+    inp.disabled = true;
+    if (!conjGrid.given.has(i)) conjGridShowFix(i, forms[i]);
+  });
+  document.getElementById('cgScore').textContent = 'Study the table, then retry it';
+  conjGridFinishButtons(true);
+}
+
+// Keep what was right (shown as given) and ask only for the mistakes again.
+function conjGridRetry() {
+  conjGrid.given = new Set([...conjGrid.given, ...conjGrid.correctIdx]);
+  conjGrid.checked = false;
+  conjGrid.correctIdx = [];
+  conjGrid.isRetry = true;
+  renderConjGrid();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FILL THE GAP (Hebrew: prepositions, adverbs, linking & question words)
+// ═══════════════════════════════════════════════════════════════
+// Each item: t = topic, tr / he = sentence with ___ for the gap, en = meaning,
+// o = options as 'transliteration:Hebrew'. o[0] is the answer (shuffled on screen);
+// the transliteration may list accepted spellings with '|' (first one is shown).
+const GAP_TOPICS = [
+  { id: 'prep',   label: '📍 Prepositions' },
+  { id: 'suffix', label: '👉 Prepositions with endings (li, oti, iti…)' },
+  { id: 'tense',  label: '⏳ Time words → verb tense' },
+  { id: 'adv',    label: '🏃 Adverbs (how, how much)' },
+  { id: 'conn',   label: '🔗 Linking words' },
+  { id: 'q',      label: '❓ Question words' },
+  { id: 'num',    label: '🔢 Numbers: masculine / feminine' },
+  { id: 'adj',    label: '🎨 Adjective agreement' },
+];
+
+const GAP_ITEMS = [
+  // ── Prepositions ──
+  { t:'prep', tr:'ha-chatul yoshev ___ ha-sapa.', he:'החתול יושב ___ הספה.', en:'The cat is sitting on the sofa.',
+    o:['al:על','bli:בלי','ad:עד','mul:מול'] },
+  { t:'prep', tr:'ha-vilon ___ ha-chalon.', he:'הווילון ___ החלון.', en:'The curtain is near the window.',
+    o:['leyad|le-yad:ליד','bli:בלי','im:עם','ad:עד'] },
+  { t:'prep', tr:'ha-kelev sheli ___ ha-bait.', he:'הכלב שלי ___ הבית.', en:'My dog is behind the house.',
+    o:['me-achorei|meachorei|achorei:מאחורי','lifnei:לפני','im:עם','bli:בלי'], why:'me-achorei = behind · lifnei = before (in time)' },
+  { t:'prep', tr:'ani holechet la-avoda ___ chaverti.', he:'אני הולכת לעבודה ___ חברתי.', en:'I go to work with my friend.',
+    o:['im:עם','bli:בלי','al:על','ad:עד'] },
+  { t:'prep', tr:'hu shote kafe ___ sukar.', he:'הוא שותה קפה ___ סוכר.', en:'He drinks coffee without sugar.',
+    o:['bli:בלי','im:עם','al:על','leyad:ליד'] },
+  { t:'prep', tr:'ani ochelet aruchat boker ___ ha-avoda.', he:'אני אוכלת ארוחת בוקר ___ העבודה.', en:'I eat breakfast before work.',
+    o:['lifnei:לפני','acharei:אחרי','im:עם','al:על'] },
+  { t:'prep', tr:'nipagesh ___ ha-shiur.', he:'ניפגש ___ השיעור.', en:'We will meet after the class.',
+    o:['acharei|achrei:אחרי','lifnei:לפני','bli:בלי','el:אל'] },
+  { t:'prep', tr:'ani gara ___ ima sheli.', he:'אני גרה ___ אמא שלי.', en:"I live at my mother's place.",
+    o:['etsel|etzel:אצל','al:על','ad:עד','bli:בלי'], why:'etsel = at someone\'s place (chez)' },
+  { t:'prep', tr:'kaniti matana ___ achoti.', he:'קניתי מתנה ___ אחותי.', en:'I bought a present for my sister.',
+    o:['bishvil:בשביל','bli:בלי','acharei:אחרי','al:על'] },
+  { t:'prep', tr:'chikinu ___ chatsot.', he:'חיכינו ___ חצות.', en:'We waited until midnight.',
+    o:['ad:עד','al:על','im:עם','bli:בלי'] },
+  { t:'prep', tr:'ha-tsayad halach ___ ha-ya-ar.', he:'הצייד הלך ___ היער.', en:'The hunter walked to the forest.',
+    o:['el:אל','bli:בלי','al:על','lifnei:לפני'], why:'el = to / towards (like le-)' },
+  { t:'prep', tr:'ha-ish omed ___ ha-yalda.', he:'האיש עומד ___ הילדה.', en:'The man is standing opposite the girl.',
+    o:['mul:מול','im:עם','bli:בלי','ad:עד'] },
+
+  // ── Prepositions with endings ──
+  { t:'suffix', tr:'ha-sefer ha-ze ___.', he:'הספר הזה ___.', en:'This book is mine.',
+    o:['sheli:שלי','shelcha:שלך','shela:שלה','lanu:לנו'] },
+  { t:'suffix', tr:'at yechola lehavir ___ et ha-melach?', he:'את יכולה להעביר ___ את המלח?', en:'Can you pass me the salt?',
+    o:['li:לי','oti:אותי','iti:איתי','bi:בי'], why:'le + ani = li (to me)' },
+  { t:'suffix', tr:'ani ohevet ___.', he:'אני אוהבת ___.', en:'I love you. (to a man)',
+    o:['otcha|otecha:אותך','lecha:לך','itcha:איתך','shelcha:שלך'], why:'et + ata = otcha (direct object)' },
+  { t:'suffix', tr:'ani ro-a ___.', he:'אני רואה ___.', en:'I see her.',
+    o:['ota:אותה','la:לה','ba:בה','shela:שלה'] },
+  { t:'suffix', tr:'bo ___!', he:'בוא ___!', en:'Come with me!',
+    o:['iti:איתי','oti:אותי','li:לי','sheli:שלי'], why:'im + ani = iti (with me)' },
+  { t:'suffix', tr:'hu natan ___ matana.', he:'הוא נתן ___ מתנה.', en:'He gave us a present.',
+    o:['lanu|lanoo:לנו','otanu:אותנו','itanu:איתנו','shelanu:שלנו'] },
+  { t:'suffix', tr:'ha-sefarim ___.', he:'הספרים ___.', en:'The books are at my place.',
+    o:['etsli|etzli:אצלי','oti:אותי','li:לי','bi:בי'] },
+  { t:'suffix', tr:'ani lo yechola lichyot ___.', he:'אני לא יכולה לחיות ___.', en:'I cannot live without you. (to a man)',
+    o:['biladecha|biladeicha:בלעדיך','itcha:איתך','otcha:אותך','lecha:לך'], why:'bli + ata = biladecha' },
+  { t:'suffix', tr:'ani choshevet ___ kol ha-zman.', he:'אני חושבת ___ כל הזמן.', en:'I think about him all the time.',
+    o:['alav:עליו','ito:איתו','oto:אותו','lo:לו'], why:'al + hu = alav (about / on him)' },
+  { t:'suffix', tr:'kibalti matana ___.', he:'קיבלתי מתנה ___.', en:'I received a present from you. (to a man)',
+    o:['mimcha:ממך','lecha:לך','otcha:אותך','itcha:איתך'], why:'me + ata = mimcha (from you)' },
+  { t:'suffix', tr:'ani sholachat ___ hoda-a.', he:'אני שולחת ___ הודעה.', en:'I am sending them a message.',
+    o:['lahem:להם','otam:אותם','itam:איתם','shelahem:שלהם'] },
+  { t:'suffix', tr:'eich kor-im ___?', he:'איך קוראים ___?', en:'What is your name? (to a woman)',
+    o:['lach:לך','otach:אותך','shelach:שלך','itach:איתך'] },
+
+  // ── Time words → verb tense ──
+  { t:'tense', tr:'etmol ani ___ michtav.', he:'אתמול אני ___ מכתב.', en:'Yesterday I wrote a letter.',
+    o:['katavti:כתבתי','kotevet:כותבת','echtov:אכתוב','katav:כתב'], why:'etmol (yesterday) → past tense' },
+  { t:'tense', tr:'machar anachnu ___ et ha-be-aya.', he:'מחר אנחנו ___ את הבעיה.', en:'Tomorrow we will solve the problem.',
+    o:['niftor:נפתור','patarnu:פתרנו','potrim:פותרים','yiftor:יפתור'], why:'machar (tomorrow) → future · anachnu → ni-' },
+  { t:'tense', tr:'achshav hi ___ ivrit.', he:'עכשיו היא ___ עברית.', en:'Now she is learning Hebrew.',
+    o:['lomedet:לומדת','lamda:למדה','tilmad:תלמד','lomed:לומד'], why:'achshav (now) → present · hi → feminine -et' },
+  { t:'tense', tr:'ba-shavua she-avar hem ___ et ha-bait.', he:'בשבוע שעבר הם ___ את הבית.', en:'Last week they sold the house.',
+    o:['machru:מכרו','yimkeru:ימכרו','mochrim:מוכרים','macharnu:מכרנו'], why:'ba-shavua she-avar (last week) → past · hem → -u' },
+  { t:'tense', tr:'ba-shavua ha-ba ani ___ et savta.', he:'בשבוע הבא אני ___ את סבתא.', en:'Next week I will visit grandma.',
+    o:['avaker:אבקר','bikarti:ביקרתי','mevakeret:מבקרת','tevaker:תבקר'], why:'ba-shavua ha-ba (next week) → future · ani → a-/e-' },
+  { t:'tense', tr:'ha-boker hu ___ meuchar.', he:'הבוקר הוא ___ מאוחר.', en:'This morning he woke up late.',
+    o:['hit-orer|hitorer:התעורר','yit-orer:יתעורר','mit-orer:מתעורר','hit-orarti:התעוררתי'] },
+  { t:'tense', tr:'bekarov ha-ivrit sheli ___.', he:'בקרוב העברית שלי ___.', en:'Soon my Hebrew will improve.',
+    o:['tishtaper:תשתפר','hishtapra:השתפרה','mishtaperet:משתפרת','yishtaper:ישתפר'], why:'bekarov (soon) → future · ivrit is feminine → ti-' },
+  { t:'tense', tr:'tamid hi ___ ba-bait kshe-gashum.', he:'תמיד היא ___ בבית כשגשום.', en:'She always stays at home when it is rainy.',
+    o:['nisheret:נשארת','nishara:נשארה','tisha-er:תישאר','nisharim:נשארים'], why:'tamid (always) → present' },
+  { t:'tense', tr:'lifnei shnatayim hem ___ ba-ir.', he:'לפני שנתיים הם ___ בעיר.', en:'Two years ago they lived in the city.',
+    o:['garu:גרו','garim:גרים','yaguru:יגורו','garnu:גרנו'], why:'lifnei shnatayim (two years ago) → past' },
+  { t:'tense', tr:'machratayim at ___ et ha-matana.', he:'מחרתיים את ___ את המתנה.', en:'The day after tomorrow you will receive the present. (to a woman)',
+    o:['tekabli:תקבלי','kibalt:קיבלת','mekabelet:מקבלת','tekabel:תקבל'], why:'machratayim → future · at → te-…-i' },
+
+  // ── Adverbs ──
+  { t:'adv', tr:'ha-rakevet nosa-at ___.', he:'הרכבת נוסעת ___.', en:'The train travels fast.',
+    o:['maher:מהר','le-at|leat:לאט','legamrei:לגמרי','ktsat:קצת'] },
+  { t:'adv', tr:'hi metapeset al ha-har ___.', he:'היא מטפסת על ההר ___.', en:'She climbs the mountain slowly.',
+    o:['le-at|leat:לאט','maher:מהר','harbe:הרבה','beyachad:ביחד'] },
+  { t:'adv', tr:'shachachti et ha-bakbuk ___.', he:'שכחתי את הבקבוק ___.', en:'I completely forgot the bottle.',
+    o:['legamrei|legamrey:לגמרי','maher:מהר','beyachad:ביחד','rak:רק'] },
+  { t:'adv', tr:'anachnu tamid tsochakim ___.', he:'אנחנו תמיד צוחקים ___.', en:'We always laugh together.',
+    o:['beyachad|be-yachad|yachad:ביחד','levad:לבד','le-at:לאט','rak:רק'] },
+  { t:'adv', tr:'yatsati ___ be-chatsot.', he:'יצאתי ___ בחצות.', en:'I went out alone at midnight.',
+    o:['levad:לבד','beyachad:ביחד','maher:מהר','harbe:הרבה'] },
+  { t:'adv', tr:'hi yafa ___.', he:'היא יפה ___.', en:'She is very beautiful.',
+    o:['meod:מאוד','harbe:הרבה','ktsat:קצת','rak:רק'], why:'meod goes with adjectives · harbe = a lot / many (with nouns and verbs)' },
+  { t:'adv', tr:'ani ochelet ___ perot.', he:'אני אוכלת ___ פירות.', en:'I eat a lot of fruit.',
+    o:['harbe:הרבה','meod:מאוד','levad:לבד','legamrei:לגמרי'], why:'harbe + noun = a lot of' },
+  { t:'adv', tr:'ten li ___ mayim.', he:'תן לי ___ מים.', en:'Give me a little water.',
+    o:['ktsat|ktzat:קצת','meod:מאוד','maher:מהר','gam:גם'] },
+  { t:'adv', tr:'avadti ___ ha-shavua.', he:'עבדתי ___ השבוע.', en:'I worked too much this week.',
+    o:['yoter midai|yoter miday:יותר מדי','ktsat:קצת','levad:לבד','le-at:לאט'] },
+  { t:'adv', tr:'yesh li ___ shekel echad.', he:'יש לי ___ שקל אחד.', en:'I have only one shekel.',
+    o:['rak:רק','gam:גם','od:עוד','meod:מאוד'] },
+  { t:'adv', tr:'hi ___ lo ba-a.', he:'היא ___ לא באה.', en:"She still hasn't come.",
+    o:['adayin:עדיין','gam:גם','rak:רק','maher:מהר'] },
+  { t:'adv', tr:'ani ___ ohevet kafe.', he:'אני ___ אוהבת קפה.', en:'I also like coffee.',
+    o:['gam:גם','rak:רק','adayin:עדיין','levad:לבד'] },
+  { t:'adv', tr:'___, ze lo kol kach kashe.', he:'___, זה לא כל כך קשה.', en:"Actually, it's not so hard.",
+    o:['be-etsem|beetsem|be-etzem:בעצם','adayin:עדיין','gam:גם','legamrei:לגמרי'] },
+
+  // ── Linking words ──
+  { t:'conn', tr:'lo halachti la-avoda ___ hayiti chola.', he:'לא הלכתי לעבודה ___ הייתי חולה.', en:"I didn't go to work because I was sick.",
+    o:['ki:כי','aval:אבל','az:אז','im:אם'], why:'ki = because (also: biglal she-)' },
+  { t:'conn', tr:'ratsiti lavo, ___ hayiti asuka.', he:'רציתי לבוא, ___ הייתי עסוקה.', en:'I wanted to come, but I was busy.',
+    o:['aval:אבל','ki:כי','az:אז','kdei:כדי'] },
+  { t:'conn', tr:'hayiti ayefa, ___ halachti lishon.', he:'הייתי עייפה, ___ הלכתי לישון.', en:'I was tired, so I went to sleep.',
+    o:['az:אז','aval:אבל','ki:כי','im:אם'] },
+  { t:'conn', tr:'___ yored geshem, ani nisheret ba-bait.', he:'___יורד גשם, אני נשארת בבית.', en:'When it rains, I stay at home.',
+    o:['kshe|keshe:כש','aval:אבל','az:אז','kdei:כדי'], why:'kshe- (when) is written attached to the next word: כשיורד' },
+  { t:'conn', tr:'___ yihye li zman, avaker otcha.', he:'___ יהיה לי זמן, אבקר אותך.', en:'If I have time, I will visit you.',
+    o:['im:אם','aval:אבל','az:אז','kdei:כדי'], why:'im = if (careful: im עם = with is spelled differently)' },
+  { t:'conn', tr:'ani yoda-at ___ hu medaber ivrit.', he:'אני יודעת ___הוא מדבר עברית.', en:'I know that he speaks Hebrew.',
+    o:['she:ש','aval:אבל','az:אז','kdei:כדי'], why:'she- (that) is attached to the next word: שהוא' },
+  { t:'conn', tr:'ani shotefet yadayim ___ ani ochelet.', he:'אני שוטפת ידיים ___אני אוכלת.', en:'I wash my hands before I eat.',
+    o:['lifnei she:לפני ש','acharei she:אחרי ש','aval:אבל','az:אז'], why:'before + sentence = lifnei she-' },
+  { t:'conn', tr:'hi lomedet harbe ___ lehatsliach ba-mivchan.', he:'היא לומדת הרבה ___ להצליח במבחן.', en:'She studies a lot in order to succeed in the exam.',
+    o:['kdei:כדי','az:אז','aval:אבל','im:אם'], why:'kdei + infinitive = in order to' },
+  { t:'conn', tr:'nelech la-yam ___ ha-shiur yigamer.', he:'נלך לים ___השיעור ייגמר.', en:'We will go to the beach after the class ends.',
+    o:['acharei she|achrei she:אחרי ש','lifnei she:לפני ש','kdei:כדי','aval:אבל'] },
+
+  // ── Question words ──
+  { t:'q', tr:'___ ha-sha-a?', he:'___ השעה?', en:'What time is it?',
+    o:['ma:מה','matai:מתי','kama:כמה','eize:איזה'] },
+  { t:'q', tr:'___ haya ha-yom shelach?', he:'___ היה היום שלך?', en:'How was your day?',
+    o:['eich:איך','matai:מתי','lama:למה','kama:כמה'] },
+  { t:'q', tr:'___ at rotsa le-echol?', he:'___ את רוצה לאכול?', en:'When do you want to eat?',
+    o:['matai|matay:מתי','eize:איזה','eizo:איזו','lama:למה'] },
+  { t:'q', tr:'___ ata kan?', he:'___ אתה כאן?', en:'Why are you here?',
+    o:['lama:למה','kama:כמה','eize:איזה','eizo:איזו'] },
+  { t:'q', tr:'___ zman ata lomed ivrit?', he:'___ זמן אתה לומד עברית?', en:'How long have you been learning Hebrew?',
+    o:['kama:כמה','eich:איך','lama:למה','ma:מה'], why:'kama zman = how long (literally "how much time")' },
+  { t:'q', tr:'___ chultza at ohevet?', he:'___ חולצה את אוהבת?', en:'Which shirt do you like?',
+    o:['eizo:איזו','eize:איזה','ma:מה','kama:כמה'], why:'chultza is feminine → eizo (masculine: eize)' },
+  { t:'q', tr:'___ sefer ata kore?', he:'___ ספר אתה קורא?', en:'Which book are you reading?',
+    o:['eize:איזה','eizo:איזו','kama:כמה','lama:למה'], why:'sefer is masculine → eize' },
+  { t:'q', tr:'___ ata holech?', he:'___ אתה הולך?', en:'Where are you going?',
+    o:['le-an|lean:לאן','matai:מתי','eize:איזה','kama:כמה'], why:'le-an = where to' },
+  { t:'q', tr:'bat ___ at?', he:'בת ___ את?', en:'How old are you? (to a woman)',
+    o:['kama:כמה','ma:מה','eich:איך','eizo:איזו'] },
+  { t:'q', tr:'___ kore?', he:'___ קורה?', en:"What's going on?",
+    o:['ma:מה','eich:איך','lama:למה','kama:כמה'] },
+];
+
+
+// ── Generated gap items: number & adjective agreement ──────────
+// Numbers: 1 follows the noun (echad/achat); 2 before a noun is shnei/shtei; 3–10 masculine
+// nouns take the long form (chamisha), feminine nouns the short form (chamesh).
+// 8 is left out: shmona/shmone are spelled the same (שמונה), so it can't be told apart in Hebrew.
+const GAP_NUMBERS = {
+  1:  { m: ['echad', 'אחד'],      f: ['achat', 'אחת'] },
+  2:  { m: ['shnei', 'שני'],      f: ['shtei', 'שתי'] },
+  3:  { m: ['shlosha', 'שלושה'],  f: ['shalosh', 'שלוש'] },
+  4:  { m: ['arba-a', 'ארבעה'],   f: ['arba', 'ארבע'] },
+  5:  { m: ['chamisha', 'חמישה'], f: ['chamesh', 'חמש'] },
+  6:  { m: ['shisha', 'שישה'],    f: ['shesh', 'שש'] },
+  7:  { m: ['shiv-a', 'שבעה'],    f: ['sheva', 'שבע'] },
+  9:  { m: ['tish-a', 'תשעה'],    f: ['tesha', 'תשע'] },
+  10: { m: ['asara', 'עשרה'],     f: ['eser', 'עשר'] },
+};
+
+// g = gender, sg/pl = [transliteration, Hebrew, English]; frame {X} = where "number + noun" goes.
+// note = extra hint for nouns whose plural ending doesn't match their gender.
+const GAP_COUNT_NOUNS = [
+  { g:'m', sg:['kelev','כלב','dog'],         pl:['klavim','כלבים','dogs'],        tr:'ra-inu {X}.',         he:'ראינו {X}.',         en:'We saw {X}.' },
+  { g:'m', sg:['tapuach','תפוח','apple'],    pl:['tapuchim','תפוחים','apples'],   tr:'kaniti {X}.',         he:'קניתי {X}.',         en:'I bought {X}.' },
+  { g:'m', sg:['yom','יום','day'],           pl:['yamim','ימים','days'],          tr:'chikiti {X}.',        he:'חיכיתי {X}.',        en:'I waited {X}.' },
+  { g:'m', sg:['shavua','שבוע','week'],      pl:['shavuot','שבועות','weeks'],     tr:'tiyalti {X}.',        he:'טיילתי {X}.',        en:'I travelled for {X}.',
+    note:'shavua is masculine even though its plural (shavuot) ends in -ot' },
+  { g:'m', sg:['sefer','ספר','book'],        pl:['sfarim','ספרים','books'],       tr:'karati {X}.',         he:'קראתי {X}.',         en:'I read {X}.' },
+  { g:'m', sg:['bakbuk','בקבוק','bottle'],   pl:['bakbukim','בקבוקים','bottles'], tr:'kaninu {X}.',         he:'קנינו {X}.',         en:'We bought {X}.' },
+  { g:'m', sg:['yeled','ילד','child'],       pl:['yeladim','ילדים','children'],   tr:'yesh la {X}.',        he:'יש לה {X}.',         en:'She has {X}.' },
+  { g:'m', sg:['chaver','חבר','friend'],     pl:['chaverim','חברים','friends'],   tr:'pagashti {X}.',       he:'פגשתי {X}.',         en:'I met {X}.' },
+  { g:'f', sg:['chanut','חנות','shop'],      pl:['chanuyot','חנויות','shops'],    tr:'ra-inu {X}.',         he:'ראינו {X}.',         en:'We saw {X}.' },
+  { g:'f', sg:['daka','דקה','minute'],       pl:['dakot','דקות','minutes'],       tr:'chikinu {X}.',        he:'חיכינו {X}.',        en:'We waited {X}.' },
+  { g:'f', sg:['sha-a','שעה','hour'],        pl:['sha-ot','שעות','hours'],        tr:'avadti {X}.',         he:'עבדתי {X}.',         en:'I worked {X}.' },
+  { g:'f', sg:['shana','שנה','year'],        pl:['shanim','שנים','years'],        tr:'garti sham {X}.',     he:'גרתי שם {X}.',       en:'I lived there for {X}.',
+    note:'shana is feminine even though its plural (shanim) ends in -im' },
+  { g:'f', sg:['ir','עיר','city'],           pl:['arim','ערים','cities'],         tr:'bikarnu {X}.',        he:'ביקרנו {X}.',        en:'We visited {X}.',
+    note:'ir is feminine even though its plural (arim) ends in -im' },
+  { g:'f', sg:['kos','כוס','glass'],         pl:['kosot','כוסות','glasses'],      tr:'shatiti {X} mayim.',  he:'שתיתי {X} מים.',     en:'I drank {X} of water.' },
+  { g:'f', sg:['yalda','ילדה','girl'],       pl:['yeladot','ילדות','girls'],      tr:'ra-iti {X}.',         he:'ראיתי {X}.',         en:'I saw {X}.' },
+  { g:'f', sg:['chultza','חולצה','shirt'],   pl:['chultzot','חולצות','shirts'],   tr:'kaniti {X}.',         he:'קניתי {X}.',         en:'I bought {X}.' },
+];
+
+// Adjectives: forms = [m.sg, f.sg, m.pl, f.pl] as [transliteration, Hebrew]; k = noun kinds it fits.
+const GAP_ADJECTIVES = [
+  { en:'big',       k:'person animal thing place food', f:[['gadol','גדול'],['gdola','גדולה'],['gdolim','גדולים'],['gdolot','גדולות']] },
+  { en:'small',     k:'person animal thing place food', f:[['katan','קטן'],['ktana','קטנה'],['ktanim','קטנים'],['ktanot','קטנות']] },
+  { en:'beautiful', k:'person animal thing place',      f:[['yafe','יפה'],['yafa','יפה'],['yafim','יפים'],['yafot','יפות']] },
+  { en:'new',       k:'thing place',                    f:[['chadash','חדש'],['chadasha','חדשה'],['chadashim','חדשים'],['chadashot','חדשות']] },
+  { en:'old',       k:'thing place',                    f:[['yashan','ישן'],['yeshana','ישנה'],['yeshanim','ישנים'],['yeshanot','ישנות']] },
+  { en:'good',      k:'person animal thing place food', f:[['tov','טוב'],['tova','טובה'],['tovim','טובים'],['tovot','טובות']] },
+  { en:'smart',     k:'person animal',                  f:[['chacham','חכם'],['chachama','חכמה'],['chachamim','חכמים'],['chachamot','חכמות']] },
+  { en:'quiet',     k:'person animal place',            f:[['shaket','שקט'],['shketa','שקטה'],['shketim','שקטים'],['shketot','שקטות']] },
+  { en:'tasty',     k:'food',                           f:[['ta-im','טעים'],['te-ima','טעימה'],['te-imim','טעימים'],['te-imot','טעימות']] },
+  { en:'heavy',     k:'thing food',                     f:[['kaved','כבד'],['kveda','כבדה'],['kvedim','כבדים'],['kvedot','כבדות']] },
+  { en:'expensive', k:'thing place food',               f:[['yakar','יקר'],['yekara','יקרה'],['yekarim','יקרים'],['yekarot','יקרות']] },
+  { en:'cheap',     k:'thing food',                     f:[['zol','זול'],['zola','זולה'],['zolim','זולים'],['zolot','זולות']] },
+  { en:'wet',       k:'person animal thing',            f:[['ratuv','רטוב'],['retuva','רטובה'],['retuvim','רטובים'],['retuvot','רטובות']] },
+  { en:'tired',     k:'person animal',                  f:[['ayef','עייף'],['ayefa','עייפה'],['ayefim','עייפים'],['ayefot','עייפות']] },
+  { en:'red',       k:'animal thing food',              f:[['adom','אדום'],['aduma','אדומה'],['adumim','אדומים'],['adumot','אדומות']] },
+  { en:'white',     k:'animal thing',                   f:[['lavan','לבן'],['levana','לבנה'],['levanim','לבנים'],['levanot','לבנות']] },
+  { en:'important', k:'person thing',                   f:[['chashuv','חשוב'],['chashuva','חשובה'],['chashuvim','חשובים'],['chashuvot','חשובות']] },
+];
+const GAP_ADJ_NOUNS = [
+  { g:'m', k:'animal', sg:['kelev','כלב','dog'],          pl:['klavim','כלבים','dogs'] },
+  { g:'m', k:'animal', sg:['chatul','חתול','cat'],        pl:['chatulim','חתולים','cats'] },
+  { g:'m', k:'person', sg:['yeled','ילד','boy'],          pl:['yeladim','ילדים','boys'] },
+  { g:'m', k:'person', sg:['chaver','חבר','friend'],      pl:['chaverim','חברים','friends'] },
+  { g:'m', k:'thing',  sg:['sefer','ספר','book'],         pl:['sfarim','ספרים','books'] },
+  { g:'m', k:'place',  sg:['bait','בית','house'],         pl:['batim','בתים','houses'] },
+  { g:'m', k:'food',   sg:['tapuach','תפוח','apple'],     pl:['tapuchim','תפוחים','apples'] },
+  { g:'m', k:'thing',  sg:['shulchan','שולחן','table'],   pl:['shulchanot','שולחנות','tables'],
+    note:'shulchan is masculine: its plural ends in -ot, but the adjective still takes -im' },
+  { g:'m', k:'thing',  sg:['chalon','חלון','window'],     pl:['chalonot','חלונות','windows'],
+    note:'chalon is masculine: its plural ends in -ot, but the adjective still takes -im' },
+  { g:'f', k:'person', sg:['yalda','ילדה','girl'],        pl:['yeladot','ילדות','girls'] },
+  { g:'f', k:'person', sg:['achot','אחות','sister'],      pl:['achayot','אחיות','sisters'] },
+  { g:'f', k:'animal', sg:['chatula','חתולה','cat (female)'], pl:['chatulot','חתולות','cats (female)'] },
+  { g:'f', k:'thing',  sg:['chultza','חולצה','shirt'],    pl:['chultzot','חולצות','shirts'] },
+  { g:'f', k:'place',  sg:['chanut','חנות','shop'],       pl:['chanuyot','חנויות','shops'] },
+  { g:'f', k:'place',  sg:['ir','עיר','city'],            pl:['arim','ערים','cities'],
+    note:'ir is feminine: its plural ends in -im, but the adjective still takes -ot' },
+  { g:'f', k:'food',   sg:['uga','עוגה','cake'],          pl:['ugot','עוגות','cakes'] },
+  { g:'f', k:'thing',  sg:['mita','מיטה','bed'],          pl:['mitot','מיטות','beds'] },
+  { g:'f', k:'thing',  sg:['kos','כוס','glass'],          pl:['kosot','כוסות','glasses'] },
+];
+
+function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+const genderWord = g => g === 'm' ? 'masculine' : 'feminine';
+
+function makeNumberGapItem() {
+  const noun = pickRandom(GAP_COUNT_NOUNS);
+  const n = Number(pickRandom(Object.keys(GAP_NUMBERS)));
+  const num = GAP_NUMBERS[n];
+  const other = noun.g === 'm' ? 'f' : 'm';
+  let xTr, xHe, opts, why;
+  if (n === 1) {
+    xTr = `${noun.sg[0]} ___`; xHe = `${noun.sg[1]} ___`;
+    opts = [num[noun.g], num[other], GAP_NUMBERS[2][noun.g], GAP_NUMBERS[2][other]];
+    why = `${noun.sg[0]} is ${genderWord(noun.g)} → ${num[noun.g][0]}. "One" comes after the noun.`;
+  } else if (n === 2) {
+    xTr = `___ ${noun.pl[0]}`; xHe = `___ ${noun.pl[1]}`;
+    opts = [num[noun.g], num[other], noun.g === 'm' ? ['shnayim', 'שניים'] : ['shtayim', 'שתיים'], noun.g === 'm' ? ['shtayim', 'שתיים'] : ['shnayim', 'שניים']];
+    why = `${noun.sg[0]} is ${genderWord(noun.g)} → ${num[noun.g][0]}. Before a noun, 2 is shnei / shtei (shnayim / shtayim is for counting alone).`;
+  } else {
+    xTr = `___ ${noun.pl[0]}`; xHe = `___ ${noun.pl[1]}`;
+    const near = GAP_NUMBERS[n === 10 ? 9 : n === 7 ? 9 : n + 1];
+    opts = [num[noun.g], num[other], near[noun.g], near[other]];
+    why = `${noun.sg[0]} is ${genderWord(noun.g)} → ${num[noun.g][0]}. ${noun.g === 'm' ? 'Masculine nouns take the form ending in -a (chamisha).' : 'Feminine nouns take the short form (chamesh).'}`;
+  }
+  if (noun.note) why += ` Careful: ${noun.note}.`;
+  const enX = `${n} ${n === 1 ? noun.sg[2] : noun.pl[2]}`;
+  return {
+    t: 'num', gen: true, why,
+    tr: noun.tr.replace('{X}', xTr), he: noun.he.replace('{X}', xHe), en: noun.en.replace('{X}', enX),
+    o: opts.map(([tr, he]) => `${tr}:${he}`),
+  };
+}
+
+function makeAdjectiveGapItem() {
+  const noun = pickRandom(GAP_ADJ_NOUNS);
+  const adj = pickRandom(GAP_ADJECTIVES.filter(a => a.k.split(' ').includes(noun.k)));
+  const plural = Math.random() < 0.5;
+  const formIdx = (noun.g === 'm' ? 0 : 1) + (plural ? 2 : 0);
+  const [nTr, nHe, nEn] = plural ? noun.pl : noun.sg;
+  const predicate = Math.random() < 0.5;
+  let tr, he, en;
+  if (predicate) {
+    tr = `ha-${nTr} ___.`; he = `ה${nHe} ___.`;
+    en = `The ${nEn} ${plural ? 'are' : 'is'} ${adj.en}.`;
+  } else {
+    tr = `ra-iti ${nTr} ___.`; he = `ראיתי ${nHe} ___.`;
+    const article = plural ? '' : (/^[aeiou]/.test(adj.en) ? 'an ' : 'a ');
+    en = `I saw ${article}${adj.en} ${nEn}.`;
+  }
+  // Answer first, then the other three forms of the same adjective.
+  const order = [formIdx, ...[0, 1, 2, 3].filter(i => i !== formIdx)];
+  let why = `${noun.sg[0]} is ${genderWord(noun.g)}${plural ? ' plural' : ' singular'} → ${adj.f[formIdx][0]}.`;
+  if (noun.note && plural) why += ` Careful: ${noun.note}.`;
+  if (adj.f[0][1] === adj.f[1][1] && formIdx < 2) why += ` (yafe and yafa are both spelled יפה.)`;
+  return { t: 'adj', gen: true, why, tr, he, en, o: order.map(i => `${adj.f[i][0]}:${adj.f[i][1]}`) };
+}
+
+const GAP_GENERATORS = { num: makeNumberGapItem, adj: makeAdjectiveGapItem };
+
+// Generates `count` items, avoiding repeated sentences where possible.
+function generateGapItems(topic, count) {
+  const items = [], seen = new Set();
+  for (let tries = 0; items.length < count && tries < count * 20; tries++) {
+    const it = GAP_GENERATORS[topic]();
+    if (seen.has(it.tr)) continue;
+    seen.add(it.tr);
+    items.push(it);
+  }
+  return items;
+}
+
+const GAP_SESSION_SIZE = 10;
+let gapState = { topic: 'all', mode: 'bank', items: [], idx: 0, correct: 0, wrong: 0, passed: 0, view: 'setup', answered: false, selected: null, options: [] };
+
+function parseGapOption(s) {
+  const [tr, he] = s.split(':');
+  const trAlts = tr.split('|');
+  return { tr: trAlts[0], trAlts, he };
+}
+
+function startGap() {
+  showScreen('gapScreen');
+  renderGapSetup();
+}
+
+function exitGap() {
+  if (gapState.view !== 'setup') { renderGapSetup(); return; }
+  openVocab();
+}
+
+function setGapMode(mode) {
+  gapState.mode = mode;
+  renderGapSetup();
+}
+
+function renderGapSetup() {
+  gapState.view = 'setup';
+  document.getElementById('gapTitle').textContent = '🧩 Fill the gap';
+  document.getElementById('gapProgressText').textContent = '';
+  document.getElementById('gapProgressFill').style.width = '0%';
+  const area = document.getElementById('gapCardArea');
+  area.style.justifyContent = 'flex-start';
+  const countFor = id => GAP_GENERATORS[id] ? '∞' : GAP_ITEMS.filter(it => id === 'all' || it.t === id).length + (id === 'all' ? ' + ∞' : '');
+  const topicBtn = (id, label, cls = '') =>
+    `<button class="trans-topic-btn ${cls}" onclick="beginGap('${id}')">
+       <span>${escH(label)}</span><span class="trans-topic-count">${countFor(id)}</span>
+     </button>`;
+  const modeChip = (mode, label) =>
+    `<button class="conj-tab${gapState.mode === mode ? ' active' : ''}" onclick="setGapMode('${mode}')">${label}</button>`;
+
+  area.innerHTML = `
+    <div class="trans-setup">
+      <div class="trans-setup-title">🧩 Fill the gap</div>
+      <div class="trans-setup-sub">Pick the missing word: prepositions, adverbs, linking and question words, numbers and adjectives.</div>
+      <div class="cg-chip-row">${modeChip('bank', '🧩 Word bank')}${modeChip('type', '✍️ Type it')}</div>
+      <div class="trans-topic-grid">
+        ${topicBtn('all', '🎲 Mix of everything', 'all')}
+        ${GAP_TOPICS.map(t => topicBtn(t.id, t.label)).join('')}
+      </div>
+    </div>`;
+}
+
+function beginGap(topic) {
+  // Generated topics (numbers, adjectives) make fresh sentences each round; the mix includes a few of them.
+  const pool = GAP_GENERATORS[topic]
+    ? generateGapItems(topic, GAP_SESSION_SIZE)
+    : [...GAP_ITEMS.filter(it => topic === 'all' || it.t === topic),
+       ...(topic === 'all' ? [...generateGapItems('num', 3), ...generateGapItems('adj', 3)] : [])];
+  Object.assign(gapState, {
+    topic, items: [...pool].sort(() => Math.random() - 0.5).slice(0, GAP_SESSION_SIZE),
+    idx: 0, correct: 0, wrong: 0, passed: 0,
+  });
+  renderGapCard();
+}
+
+function gapSentenceHtml(text, slotId) {
+  const [before, after = ''] = text.split('___');
+  return `${escH(before)}<span class="gap-slot" id="${slotId}">?</span>${escH(after)}`;
+}
+
+function renderGapCard() {
+  const area = document.getElementById('gapCardArea');
+  area.style.justifyContent = '';
+  const total = gapState.items.length;
+  if (gapState.idx >= total) { renderGapSummary(area); return; }
+
+  gapState.view = 'card';
+  gapState.answered = false;
+  gapState.selected = null;
+  document.getElementById('gapProgressText').textContent = `${gapState.idx + 1} / ${total}`;
+  document.getElementById('gapProgressFill').style.width = `${(gapState.idx / total) * 100}%`;
+
+  const item = gapState.items[gapState.idx];
+  const topicLabel = (GAP_TOPICS.find(t => t.id === item.t) || {}).label || '';
+  // Keep each option's index in the data so o[0] stays identifiable as the answer.
+  gapState.options = item.o.map((s, i) => ({ ...parseGapOption(s), i })).sort(() => Math.random() - 0.5);
+  const bank = gapState.mode === 'bank';
+
+  area.innerHTML = `
+    <div style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:16px">
+      <div class="trans-sentence-card">
+        <div class="trans-sentence-label">Fill the gap</div>
+        <div class="gap-tr">${gapSentenceHtml(item.tr, 'gapSlotTr')}</div>
+        <div class="gap-he">${gapSentenceHtml(item.he, 'gapSlotHe')}</div>
+        <div class="gap-en">${escH(item.en)}</div>
+        <div class="trans-topic-tag">${escH(topicLabel.replace(/^\S+\s/, ''))}</div>
+      </div>
+      ${bank
+        ? `<div class="gap-options">${gapState.options.map((o, k) =>
+            `<button class="gap-opt" data-k="${k}" onclick="selectGapOption(${k})">
+               <span class="gap-opt-tr">${escH(o.tr)}</span><span class="gap-opt-he">${escH(o.he)}</span>
+             </button>`).join('')}</div>`
+        : `<input id="gapInput" class="flash-text-input" type="text" dir="auto" placeholder="Type the missing word…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`}
+      <div class="flash-result-row" id="gapResultRow"><div class="flash-result-badge" id="gapResultBadge"></div></div>
+      <div class="gap-why" id="gapWhy"></div>
+      <div class="flash-btn-row" id="gapBtnRow">
+        <button class="flash-btn flash-btn-pass" onclick="gapSkip()">Skip</button>
+        <button class="flash-btn flash-btn-submit inactive" id="gapCheckBtn" onclick="gapCheck()">Check</button>
+      </div>
+    </div>`;
+
+  if (!bank) {
+    const input = document.getElementById('gapInput');
+    input.addEventListener('input', () => {
+      const val = input.value.trim();
+      const isHe = HEBREW_CHAR_RE.test(val);
+      document.getElementById('gapSlotTr').textContent = !isHe && val ? val : '?';
+      document.getElementById('gapSlotHe').textContent = isHe ? val : '?';
+      document.getElementById('gapCheckBtn').classList.toggle('inactive', !val);
+    });
+    input.focus();
+  }
+}
+
+function selectGapOption(k) {
+  if (gapState.answered) return;
+  gapState.selected = k;
+  const o = gapState.options[k];
+  document.querySelectorAll('#gapCardArea .gap-opt').forEach(b => b.classList.toggle('selected', Number(b.dataset.k) === k));
+  document.getElementById('gapSlotTr').textContent = o.tr;
+  document.getElementById('gapSlotHe').textContent = o.he;
+  document.getElementById('gapCheckBtn').classList.remove('inactive');
+}
+
+function gapAnswer() { return parseGapOption(gapState.items[gapState.idx].o[0]); }
+
+function gapShowResult(status) {
+  const item = gapState.items[gapState.idx];
+  const ans = gapAnswer();
+  gapState.answered = true;
+
+  const slotTr = document.getElementById('gapSlotTr'), slotHe = document.getElementById('gapSlotHe');
+  slotTr.textContent = ans.tr;
+  slotHe.textContent = ans.he;
+  const cls = status === 'correct' ? 'ok' : 'bad';
+  slotTr.classList.add(cls);
+  slotHe.classList.add(cls);
+
+  document.querySelectorAll('#gapCardArea .gap-opt').forEach(b => {
+    const o = gapState.options[Number(b.dataset.k)];
+    b.disabled = true;
+    if (o.i === 0) b.classList.add('ok');
+    else if (Number(b.dataset.k) === gapState.selected) b.classList.add('bad');
+  });
+  const input = document.getElementById('gapInput');
+  if (input) { input.disabled = true; input.classList.add(status === 'correct' ? 'correct-input' : 'wrong-input'); }
+
+  document.getElementById('gapResultRow').classList.add('show');
+  const badge = document.getElementById('gapResultBadge');
+  if (status === 'correct') { badge.className = 'flash-result-badge correct'; badge.textContent = '✓ Correct!'; spawnConfetti(12); }
+  else if (status === 'wrong') { badge.className = 'flash-result-badge wrong'; badge.textContent = `✗ Answer: ${ans.tr} · ${ans.he}`; }
+  else { badge.className = 'flash-result-badge passed'; badge.textContent = `Skipped · Answer: ${ans.tr} · ${ans.he}`; }
+
+  if (item.why) {
+    const why = document.getElementById('gapWhy');
+    why.textContent = `💡 ${item.why}`;
+    why.classList.add('show');
+  }
+  document.getElementById('gapBtnRow').innerHTML =
+    `<button class="flash-btn flash-btn-next" id="gapNextBtn" onclick="gapNext()" style="flex:1">Next →</button>`;
+  document.getElementById('gapNextBtn').focus();
+}
+
+function gapCheck() {
+  if (gapState.answered) return;
+  const ans = gapAnswer();
+  let correct;
+  if (gapState.mode === 'bank') {
+    if (gapState.selected === null) return;
+    correct = gapState.options[gapState.selected].i === 0;
+  } else {
+    const val = (document.getElementById('gapInput')?.value || '').trim();
+    if (!val) return;
+    correct = HEBREW_CHAR_RE.test(val)
+      ? normHebrew(val) === normHebrew(ans.he)
+      : ans.trAlts.some(a => normTranslit(a) === normTranslit(val));
+  }
+  if (correct) gapState.correct++; else gapState.wrong++;
+  gapShowResult(correct ? 'correct' : 'wrong');
+}
+
+function gapSkip() {
+  if (gapState.answered) return;
+  gapState.passed++;
+  gapShowResult('skipped');
+}
+
+function gapNext() {
+  gapState.idx++;
+  renderGapCard();
+}
+
+function renderGapSummary(area) {
+  gapState.view = 'summary';
+  document.getElementById('gapProgressFill').style.width = '100%';
+  document.getElementById('gapProgressText').textContent = 'Done!';
+  const total = gapState.items.length;
+  const pct = Math.round((gapState.correct / Math.max(total, 1)) * 100);
+  const icon = pct >= 80 ? '🏆' : pct >= 50 ? '⭐' : '💪';
+  const title = pct >= 80 ? 'Excellent!' : pct >= 50 ? 'Good job!' : 'Keep practising!';
+  area.innerHTML = `
+    <div class="flash-summary">
+      <div class="flash-summary-icon">${icon}</div>
+      <div class="flash-summary-title">${title}</div>
+      <div class="flash-summary-stats">
+        <div class="flash-stat"><div class="val">${gapState.correct}</div><div class="lbl">Correct</div></div>
+        <div class="flash-stat"><div class="val">${gapState.passed}</div><div class="lbl">Skipped</div></div>
+        <div class="flash-stat"><div class="val">${gapState.wrong}</div><div class="lbl">Wrong</div></div>
+      </div>
+      <button class="btn-continue-home" onclick="renderGapSetup()">Choose another topic</button>
+      <button class="modal-btn" onclick="beginGap('${gapState.topic}')" style="background:var(--blue);box-shadow:0 3px 0 var(--blue-d);margin-top:4px">Play Again</button>
+    </div>`;
+  spawnConfetti(24);
+}
+
+// Keyboard: 1–4 pick an option (word bank), Enter checks / moves on.
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('gapScreen')?.classList.contains('active') || gapState.view !== 'card') return;
+  if (e.target.tagName === 'BUTTON' && e.key === 'Enter') return;   // let the focused button handle it
+  if (!gapState.answered && gapState.mode === 'bank' && /^[1-4]$/.test(e.key)) {
+    const k = Number(e.key) - 1;
+    if (k < gapState.options.length) selectGapOption(k);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (gapState.answered) gapNext(); else gapCheck();
+  }
+});
+
+// ═══════════════════════════════════════════════════════════════
 // TRANSLATE GAME
 // ═══════════════════════════════════════════════════════════════
-let transState = { sentences: [], idx: 0, correct: 0, passed: 0, wrong: 0 };
+// mode: 'toEn' = native sentence → English (classic) · 'toHe' = English → Hebrew (class homework)
+let transState = { mode: 'toEn', topic: 'all', sentences: [], idx: 0, correct: 0, passed: 0, wrong: 0, view: 'setup', answered: false, overridden: false };
+const TRANS_SESSION_SIZE = 10;
 
 function startTranslate() {
-  const sentences = state.currentLang === 'pt' ? PT_TRANSLATE_SENTENCES : HE_TRANSLATE_SENTENCES;
-  transState = {
-    sentences: [...sentences].sort(() => Math.random() - 0.5),
-    idx: 0, correct: 0, passed: 0, wrong: 0,
-  };
+  if (state.currentLang === 'he') {
+    showScreen('translateScreen');
+    renderTranslateSetup();
+  } else {
+    beginTranslate('toEn');
+  }
+}
+
+function exitTranslate() {
+  if (state.currentLang === 'he' && transState.view !== 'setup') { renderTranslateSetup(); return; }
+  openVocab();
+}
+
+function renderTranslateSetup() {
+  transState.view = 'setup';
+  document.getElementById('transTitle').textContent = '🌐 Translate';
+  document.getElementById('transProgressText').textContent = '';
+  document.getElementById('transProgressFill').style.width = '0%';
+  const area = document.getElementById('transCardArea');
+  area.style.justifyContent = 'flex-start';
+
+  const countFor = id => HE_LESSON_SENTENCES.filter(s => id === 'all' || s.topic === id).length;
+  const topicBtn = (id, label, extraClass = '') =>
+    `<button class="trans-topic-btn ${extraClass}" onclick="beginTranslate('toHe','${id}')">
+       <span>${escH(label)}</span><span class="trans-topic-count">${countFor(id)} sentences</span>
+     </button>`;
+
+  area.innerHTML = `
+    <div class="trans-setup">
+      <div class="trans-setup-title">✍️ English → Hebrew</div>
+      <div class="trans-setup-sub">Sentences from your class homework. Answer in transliteration or Hebrew letters.</div>
+      <div class="trans-topic-grid">
+        ${topicBtn('all', '🎲 Mix of everything', 'all')}
+        ${HE_LESSON_TOPICS.map(t => topicBtn(t.id, t.label)).join('')}
+      </div>
+      <div class="trans-setup-divider"></div>
+      <button class="trans-mode-btn" onclick="beginTranslate('toEn')">
+        <span>📖 Hebrew → English</span><span class="trans-topic-count">${HE_TRANSLATE_SENTENCES.length} sentences</span>
+      </button>
+    </div>`;
+}
+
+function beginTranslate(mode, topic = 'all') {
+  let pool;
+  if (mode === 'toHe') {
+    pool = HE_LESSON_SENTENCES.filter(s => topic === 'all' || s.topic === topic);
+  } else {
+    pool = state.currentLang === 'pt' ? PT_TRANSLATE_SENTENCES : HE_TRANSLATE_SENTENCES;
+  }
+  let sentences = [...pool].sort(() => Math.random() - 0.5);
+  if (mode === 'toHe') sentences = sentences.slice(0, TRANS_SESSION_SIZE);
+
+  transState = { mode, topic, sentences, idx: 0, correct: 0, passed: 0, wrong: 0, view: 'card', answered: false, overridden: false };
+
   const langLabel = state.currentLang === 'pt' ? '🇵🇹 Portuguese' : '🇮🇱 Hebrew';
-  document.getElementById('transTitle').textContent = `🌐 ${langLabel} → English`;
+  document.getElementById('transTitle').textContent =
+    mode === 'toHe' ? '🌐 English → 🇮🇱 Hebrew' : `🌐 ${langLabel} → English`;
   showScreen('translateScreen');
   renderTranslateCard();
 }
 
-function exitTranslate() {
-  openVocab();
-}
-
 function renderTranslateCard() {
   const area = document.getElementById('transCardArea');
+  area.style.justifyContent = '';
   area.innerHTML = '';
   const total = transState.sentences.length;
   const idx   = transState.idx;
+  transState.view = 'card';
+  transState.answered = false;
+  transState.overridden = false;
 
   if (idx >= total) { renderTranslateSummary(area); return; }
 
@@ -3949,20 +5570,27 @@ function renderTranslateCard() {
   document.getElementById('transProgressFill').style.width = `${(idx / total) * 100}%`;
 
   const item  = transState.sentences[idx];
-  const isRtl = state.currentLang === 'he';
+  const toHe  = transState.mode === 'toHe';
+  const isRtl = !toHe && state.currentLang === 'he';
+  const topicLabel = toHe ? (HE_LESSON_TOPICS.find(t => t.id === item.topic) || {}).label : '';
 
   const wrap = document.createElement('div');
-  wrap.style.cssText = 'width:100%;max-width:360px;display:flex;flex-direction:column;gap:20px;';
+  wrap.style.cssText = 'width:100%;max-width:360px;display:flex;flex-direction:column;gap:16px;';
   wrap.innerHTML = `
     <div class="trans-sentence-card">
-      <div class="trans-sentence-label">Translate into English:</div>
-      <div class="trans-sentence-text" ${isRtl ? 'dir="rtl"' : ''}>${escH(item.sentence)}</div>
+      <div class="trans-sentence-label">${toHe ? 'Translate into Hebrew:' : 'Translate into English:'}</div>
+      <div class="trans-sentence-text" ${isRtl ? 'dir="rtl"' : ''}>${escH(toHe ? item.en : item.sentence)}</div>
+      ${topicLabel ? `<div class="trans-topic-tag">${escH(topicLabel)}</div>` : ''}
     </div>
     <div class="flash-input-area">
-      <input id="transInput" class="flash-text-input" type="text" placeholder="Type English translation…" autocomplete="off" autocorrect="off" spellcheck="false">
+      <input id="transInput" class="flash-text-input" type="text" dir="auto"
+        placeholder="${toHe ? 'Type in Hebrew or transliteration…' : 'Type English translation…'}"
+        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      ${toHe ? '<div class="trans-input-hint">e.g. "ani echtov michtav" · spelling like ch/kh, ts/tz, hyphens doesn\'t matter</div>' : ''}
       <div class="flash-result-row" id="transResultRow">
         <div class="flash-result-badge" id="transResultBadge"></div>
       </div>
+      <div class="trans-answer-box" id="transAnswerBox"></div>
       <div class="flash-btn-row" id="transBtnRow">
         <button class="flash-btn flash-btn-pass" onclick="translatePass()">Pass</button>
         <button class="flash-btn flash-btn-submit inactive" id="transSubmitBtn" onclick="translateSubmit()">Check</button>
@@ -3976,23 +5604,62 @@ function renderTranslateCard() {
     document.getElementById('transSubmitBtn').classList.toggle('inactive', input.value.trim().length === 0);
   });
   input.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && input.value.trim().length > 0) translateSubmit();
+    if (e.key !== 'Enter') return;
+    if (transState.answered) translateNext();
+    else if (input.value.trim().length > 0) translateSubmit();
   });
 }
 
+function showTranslateNextButton(extraHtml = '') {
+  document.getElementById('transBtnRow').innerHTML =
+    `<button class="flash-btn flash-btn-next" id="transNextBtn" onclick="translateNext()" style="flex:1">Next →</button>`;
+  document.getElementById('transNextBtn').focus();
+}
+
 function translateSubmit() {
+  if (transState.answered) return;
   const input = document.getElementById('transInput');
   if (!input || !input.value.trim()) return;
   const item = transState.sentences[transState.idx];
+  const badge = document.getElementById('transResultBadge');
+  transState.answered = true;
+  input.disabled = true;
+  document.getElementById('transResultRow').classList.add('show');
+
+  if (transState.mode === 'toHe') {
+    const r = checkHebrewTranslation(item, input.value.trim());
+    const box = document.getElementById('transAnswerBox');
+    const answerLines = `
+      <div class="trans-answer-label">Answer</div>
+      <div>${r.isHe ? escH(r.trDisplay) : r.expectedHtml}</div>
+      <div class="trans-answer-he">${r.isHe ? r.expectedHtml : escH(r.heDisplay)}</div>`;
+    if (r.correct) {
+      transState.correct++;
+      input.classList.add('correct-input');
+      badge.className = 'flash-result-badge correct';
+      badge.textContent = '✓ Correct!';
+      box.innerHTML = answerLines;
+      spawnConfetti(12);
+    } else {
+      transState.wrong++;
+      input.classList.add('wrong-input');
+      badge.className = 'flash-result-badge wrong';
+      badge.textContent = r.almost ? '≈ Almost! Check the highlighted words' : '✗ Not quite';
+      box.innerHTML = `
+        <div class="trans-answer-label">You wrote</div>
+        <div ${r.isHe ? 'class="trans-answer-he"' : ''}>${r.userHtml}</div>
+        ${answerLines}
+        <button class="trans-override-btn" id="transOverrideBtn" onclick="translateOverride()">I was right — count it as correct</button>`;
+    }
+    box.classList.add('show');
+    showTranslateNextButton();
+    return;
+  }
+
   const normalize = s => s.toLowerCase().replace(/[^a-z0-9 ']/g, '').trim();
   const userVal  = normalize(input.value.trim());
   const expected = normalize(item.en);
   const correct  = userVal === expected || levenshteinClose(userVal, expected, 3);
-
-  input.disabled = true;
-  const resultRow = document.getElementById('transResultRow');
-  const badge     = document.getElementById('transResultBadge');
-  resultRow.classList.add('show');
 
   if (correct) {
     transState.correct++;
@@ -4006,22 +5673,45 @@ function translateSubmit() {
     badge.className   = 'flash-result-badge wrong';
     badge.textContent = `✗ Answer: ${item.en}`;
   }
-  document.getElementById('transBtnRow').innerHTML =
-    `<button class="flash-btn flash-btn-next" onclick="translateNext()" style="flex:1">Next →</button>`;
+  showTranslateNextButton();
+}
+
+// The sentence bank can't list every valid translation, so let the learner overrule the checker.
+function translateOverride() {
+  if (!transState.answered || transState.overridden) return;
+  transState.overridden = true;
+  transState.wrong--;
+  transState.correct++;
+  const badge = document.getElementById('transResultBadge');
+  badge.className = 'flash-result-badge correct';
+  badge.textContent = '✓ Counted as correct';
+  document.getElementById('transInput').classList.replace('wrong-input', 'correct-input');
+  document.getElementById('transOverrideBtn')?.remove();
 }
 
 function translatePass() {
+  if (transState.answered) return;
   const item  = transState.sentences[transState.idx];
+  transState.answered = true;
   transState.passed++;
   const input = document.getElementById('transInput');
   if (input) input.disabled = true;
-  const resultRow = document.getElementById('transResultRow');
-  const badge     = document.getElementById('transResultBadge');
-  resultRow.classList.add('show');
-  badge.className   = 'flash-result-badge passed';
-  badge.textContent = `Passed · Answer: ${item.en}`;
-  document.getElementById('transBtnRow').innerHTML =
-    `<button class="flash-btn flash-btn-next" onclick="translateNext()" style="flex:1">Next →</button>`;
+  document.getElementById('transResultRow').classList.add('show');
+  const badge = document.getElementById('transResultBadge');
+  badge.className = 'flash-result-badge passed';
+
+  if (transState.mode === 'toHe') {
+    badge.textContent = 'Passed';
+    const box = document.getElementById('transAnswerBox');
+    box.innerHTML = `
+      <div class="trans-answer-label">Answer</div>
+      <div>${escH(expandAnswerPattern(item.tr[0])[0])}</div>
+      <div class="trans-answer-he">${escH(expandAnswerPattern(item.he[0])[0])}</div>`;
+    box.classList.add('show');
+  } else {
+    badge.textContent = `Passed · Answer: ${item.en}`;
+  }
+  showTranslateNextButton();
 }
 
 function translateNext() {
@@ -4030,12 +5720,14 @@ function translateNext() {
 }
 
 function renderTranslateSummary(area) {
+  transState.view = 'summary';
   document.getElementById('transProgressFill').style.width = '100%';
   document.getElementById('transProgressText').textContent = 'Done!';
   const total = transState.sentences.length;
   const pct   = Math.round((transState.correct / Math.max(total, 1)) * 100);
   const icon  = pct >= 80 ? '🏆' : pct >= 50 ? '⭐' : '💪';
   const title = pct >= 80 ? 'Excellent!' : pct >= 50 ? 'Good job!' : 'Keep practising!';
+  const backLabel = state.currentLang === 'he' ? 'Choose another topic' : 'Back to Vocabulary';
   area.innerHTML = `
     <div class="flash-summary">
       <div class="flash-summary-icon">${icon}</div>
@@ -4045,8 +5737,8 @@ function renderTranslateSummary(area) {
         <div class="flash-stat"><div class="val">${transState.passed}</div><div class="lbl">Passed</div></div>
         <div class="flash-stat"><div class="val">${transState.wrong}</div><div class="lbl">Wrong</div></div>
       </div>
-      <button class="btn-continue-home" onclick="exitTranslate()">Back to Vocabulary</button>
-      <button class="modal-btn" onclick="startTranslate()" style="background:var(--blue);box-shadow:0 3px 0 var(--blue-d);margin-top:4px">Play Again</button>
+      <button class="btn-continue-home" onclick="exitTranslate()">${backLabel}</button>
+      <button class="modal-btn" onclick="beginTranslate('${transState.mode}','${transState.topic}')" style="background:var(--blue);box-shadow:0 3px 0 var(--blue-d);margin-top:4px">Play Again</button>
     </div>`;
   spawnConfetti(24);
 }
